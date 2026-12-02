@@ -12,15 +12,17 @@
 
 | 项目 | 值 |
 | --- | --- |
-| 日期 | 2026-11-29 |
+| 日期 | 2026-11-29 首次打通（V5.1.4）；**2026-12-02 更新至 V5.2.4** |
 | 相机 | ILCE-6400 / FW 2.00 / **2021 出厂批量**（`viewUnified2.so` 11,530,508 B、`libObj.so` 20,862,756 B） |
-| 版本 | V5.1.4 Universal，`package_id = 044960e1b159da27` |
+| 版本 | **V5.2.4 Universal**，`package_id = 9b71a07698774b88`（首次验证版本为 V5.1.4 / `044960e1b159da27`） |
 | 电脑 | macOS（Apple Silicon） |
 | Python | 3.13.1（venv） |
 | 依赖 | `pyusb 1.3.1`、`pycryptodomex 3.24.2`、`tlslite-ng 0.8.2`、`asn1crypto 1.5.1`、`PyYAML 6.0.4` |
-| 结果 | 安装、`--diag` 验收、冷开机第 7 分页「模块 / Mods」皆通过；`isp_apply` 有实际写入 |
+| 结果 | V5.1.4 与 V5.2.4 均部署成功；`--diag` 通过、冷开机第 7 分页「模块 / Mods」正常；`isp_apply` 有实际写入 |
 
-**未验证**：2019 出厂批量在 macOS 上未测（同一份脚本应可用，但没有实机纪录）；未测 macOS 上从旧版升级、未测 `--rollback` 实际运行后的原厂状态。
+**未验证**：2019 出厂批次在 macOS 上未测；未测 macOS 上「旧版升级」的完整流程（升级需先 `disable_hook` + `A6400/DISABLE` 回原厂再部署）；未测 macOS 上实际执行 `--rollback` 后的原厂状态。
+
+版本变化与升级注意事项见 [docs/更新日志.md](../../docs/更新日志.md)。
 
 ## 目录结构
 

@@ -1,4 +1,4 @@
-# macOS 部署实测（2026-11-29）
+# macOS 部署实测（2026-11-29 首次 · 2026-12-02 更新至 V5.2.4）
 
 > 硬件结果，非仿真。相机：ILCE-6400，FW 2.00，**2021 出厂批量**。版本 V5.1.4 Universal（`package_id = 044960e1b159da27`）。
 > 宿主机 macOS（Apple Silicon），未使用 Windows、Zadig、WSL2 或虚拟机。
@@ -80,3 +80,21 @@ isp_apply 040111c2
 - 未测 macOS 上从旧版升级（升级需先以 `disable_hook` + `A6400/DISABLE` 冷开机回原厂）。
 - 未测在 macOS 上运行 `--rollback` 后的原厂状态（脚本具备该功能，但本次未实际跑）。
 - 回滚与安装共用同一条 USB 信道。
+
+
+## 7. 2026-12-02：更新到 V5.2.4
+
+同一台相机（2021 批次 / FW 2.00）、同一台 Mac、同一套脚本，只把 `package/` 换成 V5.2.4 后重新部署：
+
+```text
+Uploading 134838 B (1499 chunks)...
+Verified up.b64: 1499 lines / 181283 B
+V3_CLITE_DEPLOY_OK package=9b71a07698774b88 version=Tab7-NativeLUT-3Sound-L3Touch-V5.2.4-Universal
+Done
+```
+
+- `package_id = 9b71a07698774b88`，`boot_tar_bytes = 130,119`，`boot_tar_sha256 = 9b71a076…be1835`
+- 安装包 `A6400-Tab7-LUT-3Sound-Win-NoWSL-V5.2.4.zip`，24,292,753 B，SHA-256 `ed7809335a36aa2c5591cdead0cc85d6b91435770a1fbc53410b2f1aabb4b136`
+- macOS 侧流程没有任何变化：仍然先 `diskutil unmount`，仍然 `--auto-hook-stub --safe-serial`，仍然 5–15 分钟
+
+V5.2.4 修的是「关机重启后选原厂关闭仍带滤镜」：Sony 关机时会把改过的 `COLOR_A0/A1/B2` 和 `CC_TUNING` 写进 `CamShadow` 备份，旧版开机快照会把这当原厂值。若升级前已经被污染过，用同版本附带 15 KB 的 `A6400-Factory-Color-Reset-Patch-NoWSL-WSL2.zip`（`package_id = 6174474950d405d4`）刷一次再正常开关机一次即可还原。
