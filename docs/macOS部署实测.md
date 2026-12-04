@@ -98,3 +98,19 @@ Done
 - macOS 侧流程没有任何变化：仍然先 `diskutil unmount`，仍然 `--auto-hook-stub --safe-serial`，仍然 5–15 分钟
 
 V5.2.4 修的是「关机重启后选原厂关闭仍带滤镜」：Sony 关机时会把改过的 `COLOR_A0/A1/B2` 和 `CC_TUNING` 写进 `CamShadow` 备份，旧版开机快照会把这当原厂值。若升级前已经被污染过，用同版本附带 15 KB 的 `A6400-Factory-Color-Reset-Patch-NoWSL-WSL2.zip`（`package_id = 6174474950d405d4`）刷一次再正常开关机一次即可还原。
+
+
+## 8. 2026-12-04：更新到 V5.3.0
+
+同一台机器（2021 批次 / FW 2.00 / Apple Silicon Mac），同一套脚本，替换 `package/` 后重新部署：
+
+```text
+Verified up.b64: 1525 lines / 184441 B
+V3_CLITE_DEPLOY_OK package=0041dbe4309cc1c8 version=Tab7-NativeLUT-Burst3Sound-Perf60-VphCal-Hotkeys18-V5next-Universal
+Done
+```
+
+- `package_id = 0041dbe4309cc1c8`，`boot_tar_bytes = 132,428`
+- 安装包 `A6400-Tab7-LUT-3Sound-Win-NoWSL-V5.3.0.zip`，24,295,640 B，SHA-256 `a528eb4a7f495359562d253c56f35037b018653231e5395eeccba100b9f9cb39`
+- macOS 流程仍然零变化：`diskutil unmount` → `--auto-hook-stub --safe-serial` → 拔电池冷启动
+- 行为变化：V5.3.0 移除了第三方菜单触控外挂，恢复 Sony 原厂触控；新增 UI 60 fps、机背屏校色（只影响预览）、LUT 快捷键与 18 格 SD LUT
