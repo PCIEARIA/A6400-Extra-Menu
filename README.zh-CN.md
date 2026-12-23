@@ -2,18 +2,14 @@
 
 # A6400 Extra-Menu
 
-### Sony α6400 原生 Tab 7 11 模组 · 双重曝光 40% 鬼影叠层 · 静音快门解锁 · 硬件胶片 LUT · UI 60fps · VPH 校色 · 自定义 WAV 快门音
+### Sony α6400 原生 Tab 7 扩展套件 · 硬件胶片 LUT · 双重曝光 · 5GHz 快传 · 100% RAM-Only
 
 <p>
-  <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/latest"><img src="https://img.shields.io/github/v/release/PCIEARIA/A6400-Extra-Menu?label=Latest%20Release&color=f97316&style=flat-square" alt="Latest Release" /></a>
+  <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/latest"><img src="https://img.shields.io/github/v/release/PCIEARIA/A6400-Extra-Menu?label=Latest&color=f97316&style=flat-square" alt="Latest Release" /></a>
   <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/stargazers"><img src="https://img.shields.io/github/stars/PCIEARIA/A6400-Extra-Menu?color=eab308&style=flat-square" alt="GitHub Stars" /></a>
   <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases"><img src="https://img.shields.io/github/downloads/PCIEARIA/A6400-Extra-Menu/total?color=22c55e&style=flat-square" alt="Downloads" /></a>
-  <img src="https://img.shields.io/badge/Target-ILCE--6400%20FW%202.00%20(2019%2F2021)-0ea5e9?style=flat-square" alt="Target A6400" />
-  <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.3.2-a6100-universal"><img src="https://img.shields.io/badge/A6100%20Upgraded-V5.3.2%20Universal%20(S--Log%2FPP)-14b8a6?style=flat-square" alt="A6100 V5.3.2 Universal" /></a>
-  <img src="https://img.shields.io/badge/Mode-100%25%20RAM--Only%20Safe-10b981?style=flat-square" alt="RAM-Only" />
-  <a href="#-社区交流群"><img src="https://img.shields.io/badge/QQ%20%E4%BA%A4%E6%B5%81%E7%BE%A4-1067950967-12b7f5?style=flat-square&logo=tencentqq&logoColor=white" alt="QQ 交流群 1067950967" /></a>
-  <a href="https://github.com/sponsors/PCIEARIA"><img src="https://img.shields.io/github/sponsors/PCIEARIA?label=Sponsor&logo=githubsponsors&color=ea4aaa&style=flat-square" alt="GitHub Sponsors" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0-6366f1?style=flat-square" alt="License" /></a>
+  <img src="https://img.shields.io/badge/Target-ILCE--6400%20FW%202.00-0ea5e9?style=flat-square" alt="Target A6400" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-PolyForm%20NC%201.0-6366f1?style=flat-square" alt="License" /></a>
 </p>
 
 <p>
@@ -21,21 +17,24 @@
 </p>
 
 <p>
-  <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/latest"><b>📦 下载 A6400 V5.5.1-Hotfix 最新版</b></a> &nbsp;|&nbsp;
-  <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v.lite-1"><b>🪶 V Lite V1（纯 LUT 精简版）</b></a> &nbsp;|&nbsp;
-  <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/android-sync-v1.0.0"><b>📱 Android 5GHz 快传 App</b></a> &nbsp;|&nbsp;
-  <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/wiki"><b>📚 官方 Wiki 百科</b></a> &nbsp;|&nbsp;
-  <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.4.5-universal"><b>🛡️ V5.4.5（双批次旧稳版）</b></a> &nbsp;|&nbsp;
-  <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.3.2-a6100-universal"><b>📷 A6100 V5.3.2 Universal（S-Log/PP 解锁）</b></a> &nbsp;|&nbsp;
-  <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.2.7-universal"><b>👆 V5.2.7（最后支持菜单触控版）</b></a> &nbsp;|&nbsp;
-  <a href="#-内置-10-款胶片模拟全家福对比"><b>🎨 10 款胶片样片</b></a> &nbsp;|&nbsp;
-  <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/download/v5.5.1-hotfix/A6400-Factory-Color-Reset-Patch-NoWSL-WSL2.zip"><b>🩺 原厂色彩还原包</b></a> &nbsp;|&nbsp;
-  <a href="docs/V5.4.2-录影与安全设置说明.zh-CN.md"><b>🎬 V5.4.2 录影与安全指南</b></a> &nbsp;|&nbsp;
-  <a href="skills/macos-install/SKILL.md"><b>🍎 macOS AI 一键刷机 Skill</b></a> &nbsp;|&nbsp;
-  <a href="docs/部署與操作規範.md"><b>📖 安装与排错指南</b></a> &nbsp;|&nbsp;
-  <a href="#-社区交流群"><b>💬 QQ 交流群</b></a> &nbsp;|&nbsp;
-  <a href="SPONSOR.md"><b>☕ 赞助支持</b></a>
+  <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/latest"><b>📦 下载最新版</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v.lite-1"><b>🪶 V Lite 纯 LUT</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/android-sync-v1.0.0"><b>📱 Android 5GHz 快传</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/wiki"><b>📚 官方 Wiki</b></a> &nbsp;·&nbsp;
+  <a href="#-社区交流群"><b>💬 QQ 群 1067950967</b></a> &nbsp;·&nbsp;
+  <a href="SPONSOR.md"><b>☕ 赞助</b></a>
 </p>
+
+<details>
+<summary><sub>📂 更多版本、跨机型与实用工具（A6100 / 旧稳版 / 原厂还原包 / macOS Skill / 指南）</sub></summary>
+<br />
+
+| 分类 | 链接 |
+| :--- | :--- |
+| **历史与跨机型版本** | [🛡️ V5.4.5（双批次旧稳版）](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.4.5-universal) · [👆 V5.2.7（最后菜单触控版）](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.2.7-universal) · [📷 A6100 V5.3.2 Universal（S-Log/PP 解锁）](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.3.2-a6100-universal) |
+| **实用工具与教程** | [🩺 原厂色彩还原包](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/download/v5.5.1-hotfix/A6400-Factory-Color-Reset-Patch-NoWSL-WSL2.zip) · [🎨 10 款胶片样片](#-内置-10-款胶片模拟全家福对比) · [🎬 录影与安全指南](docs/V5.4.2-录影与安全设置说明.zh-CN.md) · [🍎 macOS AI 一键刷机](skills/macos-install/SKILL.md) · [📖 安装与排错指南](docs/部署與操作規範.md) |
+
+</details>
 
 </div>
 
