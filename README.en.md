@@ -19,7 +19,7 @@
 <p>
   <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/latest"><b>📦 Latest Release</b></a> &nbsp;·&nbsp;
   <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v.lite-1"><b>🪶 V Lite (Pure LUT)</b></a> &nbsp;·&nbsp;
-  <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/android-sync-v1.0.0"><b>📱 Android 5GHz Sync</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/android-sync-v1.1.0"><b>📱 Android 5GHz Sync</b></a> &nbsp;·&nbsp;
   <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/wiki"><b>📚 Official Wiki</b></a> &nbsp;·&nbsp;
   <a href="#-community-qq-group"><b>💬 QQ 1067950967</b></a> &nbsp;·&nbsp;
   <a href="SPONSOR.md"><b>☕ Sponsor</b></a>
