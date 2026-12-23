@@ -53,12 +53,17 @@ def build_boot_tar_gz() -> tuple[bytes, list[dict]]:
         ("DisplayCal.mod", MODS_OUT / "DisplayCal.mod", 0o644, "mod"),
         ("Cine422.mod", MODS_OUT / "Cine422.mod", 0o644, "mod"),
         ("SafeReset.mod", MODS_OUT / "SafeReset.mod", 0o644, "mod"),
-        ("ModsTabLook_2019.mod", MODS_OUT / "ModsTabLook_qemu.mod", 0o644, "mod_2019"),
-        ("ModsTabLook_2021.mod", MODS_OUT / "release" / "ModsTabLook_2021.mod", 0o644, "mod_2021"),
         ("ShutterSound_2019.mod", MODS_OUT / "release" / "ShutterSound_2019.mod", 0o644, "mod_2019"),
         ("ShutterSound_2021.mod", MODS_OUT / "release" / "ShutterSound_2021.mod", 0o644, "mod_2021"),
         ("PerfFix_2019.mod", MODS_OUT / "release" / "PerfFix_2019.mod", 0o644, "mod_2019"),
         ("PerfFix_2021.mod", MODS_OUT / "release" / "PerfFix_2021.mod", 0o644, "mod_2021"),
+        ("SilentShutterUnlock_2019.mod", MODS_OUT / "release" / "SilentShutterUnlock_2019.mod", 0o644, "mod_2019"),
+        ("SilentShutterUnlock_2021.mod", MODS_OUT / "release" / "SilentShutterUnlock_2021.mod", 0o644, "mod_2021"),
+        ("DoubleExp_2019.mod", MODS_OUT / "release" / "DoubleExp_2019.mod", 0o644, "mod_2019"),
+        ("DoubleExp_2021.mod", MODS_OUT / "release" / "DoubleExp_2021.mod", 0o644, "mod_2021"),
+        ("LutSwipe_2019.mod", MODS_OUT / "release" / "LutSwipe_2019.mod", 0o644, "mod_2019"),
+        ("LutSwipe_2021.mod", MODS_OUT / "release" / "LutSwipe_2021.mod", 0o644, "mod_2021"),
+        ("dexp_worker.elf", MODS_OUT / "dexp_worker.elf", 0o755, "helper"),
         ("pcm/a6400-charo-connect.pcm", pcm_dir / "a6400-charo-connect.pcm", 0o644, "pcm"),
         ("pcm/a6400-charo-shutter.pcm", pcm_dir / "a6400-charo-shutter.pcm", 0o644, "pcm"),
         ("pcm/a6400-charo-push.pcm", pcm_dir / "a6400-charo-push.pcm", 0o644, "pcm"),
@@ -306,10 +311,22 @@ if test -f "$STAGE/SafeReset.mod"; then
     "$BB" cp "$STAGE/SafeReset.mod" "$RAM/mods/SafeReset.mod" || fail stage_safereset_mod
 fi
 if test "$LIBOBJ_REV" = "2019" || test "$LIBOBJ_REV" = "2021"; then
-    "$BB" cp "$STAGE/ModsTabLook_${{LIBOBJ_REV}}.mod" "$RAM/mods/ModsTabLook.mod" || fail stage_mtl_mod
     "$BB" cp "$STAGE/ShutterSound_${{LIBOBJ_REV}}.mod" "$RAM/mods/ShutterSound.mod" || fail stage_ss_mod
     if test -f "$STAGE/PerfFix_${{LIBOBJ_REV}}.mod"; then
         "$BB" cp "$STAGE/PerfFix_${{LIBOBJ_REV}}.mod" "$RAM/mods/PerfFix.mod" || fail stage_pf_mod
+    fi
+    if test -f "$STAGE/SilentShutterUnlock_${{LIBOBJ_REV}}.mod"; then
+        "$BB" cp "$STAGE/SilentShutterUnlock_${{LIBOBJ_REV}}.mod" "$RAM/mods/SilentShutterUnlock.mod" || fail stage_ssu_mod
+    fi
+    if test -f "$STAGE/DoubleExp_${{LIBOBJ_REV}}.mod"; then
+        "$BB" cp "$STAGE/DoubleExp_${{LIBOBJ_REV}}.mod" "$RAM/mods/DoubleExp.mod" || fail stage_dexp_mod
+    fi
+    if test -f "$STAGE/LutSwipe_${{LIBOBJ_REV}}.mod"; then
+        "$BB" cp "$STAGE/LutSwipe_${{LIBOBJ_REV}}.mod" "$RAM/mods/LutSwipe.mod" || fail stage_ls_mod
+    fi
+    if test -f "$STAGE/dexp_worker.elf"; then
+        "$BB" cp "$STAGE/dexp_worker.elf" "$RAM/mods/dexp_worker.elf" || fail stage_dexp_worker
+        "$BB" chmod 700 "$RAM/mods/dexp_worker.elf" 2>/dev/null || true
     fi
 else
     log "TAB7_MLV2_SAFE_DEGRADE libObj_rev=$LIBOBJ_REV (universal FilmSimLUT+Tab7 active)"
@@ -403,6 +420,11 @@ if test "$_guard_armed" = "1"; then
         log "TAB7_MLV2_BOOT_GUARD_IM_DIED pid=$IMP (guard kept at $((_gc + 1)))"
         exit 1
     fi
+fi
+
+if test -x "$RAM/mods/dexp_worker.elf"; then
+    "$RAM/mods/dexp_worker.elf" --daemon </dev/null >/dev/null 2>&1 &
+    log "TAB7_MLV2_DEXP_DAEMON pid=$!"
 fi
 
 log "TAB7_MLV2_BOOT_OK package={pkg_id} rev=$LIBOBJ_REV"

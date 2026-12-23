@@ -1117,7 +1117,326 @@ static int run_scan_wav(const char *out_dir, const char *explicit_src) {
     return 0;
 }
 
+/* ---------------- Fast 15ms Read-Only Raw SD /DCIM Newest JPG Scanner (--newest-dcim) ---------------- */
+
+typedef struct {
+    char best_dir[16];
+    char best_file[16];
+} DcimScanCtx;
+
+static int is_dcim_subdir(const char *s) {
+    return strlen(s) == 8u && s[0] >= '1' && s[0] <= '9' &&
+           s[1] >= '0' && s[1] <= '9' && s[2] >= '0' && s[2] <= '9';
+}
+
+static int is_dcim_jpg(const char *s) {
+    if (strlen(s) != 12u) return 0;
+    return ascii_ieq(s + 8, ".JPG");
+}
+
+static void str_upper_copy(char *dst, const char *src, size_t n) {
+    for (size_t i = 0; i < n; i++) dst[i] = ascii_up(src[i]);
+    dst[n] = '\0';
+}
+
+static void scan_exfat_dcim(int fd, uint64_t part_off, const uint8_t *vbr, DcimScanCtx *ctx) {
+    uint8_t sec_sh = vbr[108], spc_sh = vbr[109];
+    if (sec_sh < 9u || sec_sh > 12u || (uint32_t)sec_sh + spc_sh > 25u) return;
+    uint32_t clus_shift = (uint32_t)sec_sh + spc_sh;
+    uint32_t clus_bytes = 1u << clus_shift;
+    uint64_t fat_off  = part_off + ((uint64_t)rd32_le(vbr + 80) << sec_sh);
+    uint64_t heap_off = part_off + ((uint64_t)rd32_le(vbr + 88) << sec_sh);
+    uint32_t clus_cnt = rd32_le(vbr + 92);
+    uint32_t root_cl  = rd32_le(vbr + 96);
+    if (root_cl < 2u || clus_cnt == 0u) return;
+
+    uint32_t dcim_cl = 0u, sub_cl = 0u;
+    int dcim_nf = 0, sub_nf = 0;
+    uint8_t io[4096];
+
+    /* Pass 0: find /DCIM; Pass 1: find highest xxxMSDCF in /DCIM; Pass 2: find highest *.JPG */
+    for (int pass = 0; pass < 3; pass++) {
+        uint32_t cl = (pass == 0) ? root_cl : ((pass == 1) ? dcim_cl : sub_cl);
+        int nofat_dir = (pass == 0) ? 0 : ((pass == 1) ? dcim_nf : sub_nf);
+        if (cl < 2u) return;
+        uint32_t rem_sec = 0u, nlen = 0u, cur_cl = 0u;
+        uint16_t cur_attr = 0u;
+        int seen_c0 = 0, cur_nf = 0;
+        char fname[64]; fname[0] = '\0';
+        uint32_t max_ci = (pass == 2) ? 64u : 16u;
+
+        for (uint32_t ci = 0u; ci < max_ci && cl >= 2u && cl < clus_cnt + 2u; ci++) {
+            uint64_t cl_off = heap_off + ((uint64_t)(cl - 2u) << clus_shift);
+            uint32_t max_b = clus_bytes > 262144u ? 262144u : clus_bytes;
+            for (uint32_t off = 0u; off < max_b; off += 4096u) {
+                uint32_t chunk = (max_b - off > 4096u) ? 4096u : (max_b - off);
+                if (!raw_read_exact(fd, cl_off + off, io, chunk)) return;
+                for (uint32_t pos = 0u; pos + 32u <= chunk; pos += 32u) {
+                    const uint8_t *e = io + pos;
+                    uint8_t etype = e[0];
+                    if (etype == 0x00u) goto ex_pass_done;
+                    if (etype == 0x85u) {
+                        rem_sec = e[1]; cur_attr = rd16_le(e + 4u);
+                        seen_c0 = 0; cur_cl = 0u; cur_nf = 0; nlen = 0u; fname[0] = '\0';
+                        continue;
+                    }
+                    if (rem_sec > 0u) {
+                        rem_sec--;
+                        if (etype == 0xC0u) {
+                            seen_c0 = 1;
+                            cur_nf = (e[1] & 2u) != 0u;
+                            cur_cl = rd32_le(e + 20u);
+                        } else if (etype == 0xC1u) {
+                            for (uint32_t j = 0u; j < 15u && nlen < 63u; j++) {
+                                uint16_t ch = rd16_le(e + 2u + j * 2u);
+                                if (ch == 0u) break;
+                                fname[nlen++] = (ch < 128u) ? (char)ch : '?';
+                            }
+                            fname[nlen] = '\0';
+                        }
+                        if (rem_sec == 0u && seen_c0) {
+                            seen_c0 = 0;
+                            if (pass == 0) {
+                                if ((cur_attr & 0x10u) && ascii_ieq(fname, "DCIM")) {
+                                    dcim_cl = cur_cl; dcim_nf = cur_nf;
+                                    goto ex_pass_done;
+                                }
+                            } else if (pass == 1) {
+                                if ((cur_attr & 0x10u) && is_dcim_subdir(fname)) {
+                                    char up[16]; str_upper_copy(up, fname, 8u);
+                                    if (!ctx->best_dir[0] || strcmp(up, ctx->best_dir) > 0) {
+                                        memcpy(ctx->best_dir, up, 9u);
+                                        sub_cl = cur_cl; sub_nf = cur_nf;
+                                    }
+                                }
+                            } else {
+                                if (!(cur_attr & 0x10u) && is_dcim_jpg(fname)) {
+                                    char up[16]; str_upper_copy(up, fname, 12u);
+                                    if (!ctx->best_file[0] || strcmp(up, ctx->best_file) > 0) {
+                                        memcpy(ctx->best_file, up, 13u);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            cl = nofat_dir ? (cl + 1u) : exfat_next_clus(fd, fat_off, clus_cnt, cl);
+        }
+ex_pass_done:
+        if (pass == 0 && dcim_cl < 2u) return;
+        if (pass == 1 && sub_cl < 2u) return;
+    }
+}
+
+static void scan_fat_dcim(int fd, uint64_t part_off, const uint8_t *vbr, DcimScanCtx *ctx) {
+    uint16_t bps = rd16_le(vbr + 11);
+    uint8_t spc = vbr[13];
+    uint16_t rsvd = rd16_le(vbr + 14);
+    uint8_t nfats = vbr[16];
+    uint16_t root_ent = rd16_le(vbr + 17);
+    uint16_t fatsz16 = rd16_le(vbr + 22);
+    uint32_t fatsz32 = rd32_le(vbr + 36);
+    uint32_t root_clus = rd32_le(vbr + 44);
+    if ((bps != 512u && bps != 1024u && bps != 2048u && bps != 4096u) ||
+        spc == 0u || spc > 128u || nfats == 0u || nfats > 4u) return;
+
+    int is_fat32 = (fatsz16 == 0u && fatsz32 != 0u && root_clus >= 2u);
+    uint64_t fat_off = part_off + (uint64_t)rsvd * (uint64_t)bps;
+    uint32_t clus_bytes = (uint32_t)bps * (uint32_t)spc;
+    uint64_t data_off = is_fat32
+        ? (fat_off + (uint64_t)nfats * (uint64_t)fatsz32 * (uint64_t)bps)
+        : (fat_off + (uint64_t)nfats * (uint64_t)fatsz16 * (uint64_t)bps + (uint64_t)root_ent * 32ULL);
+
+    uint8_t io[4096];
+    uint32_t dcim_cl = 0u, sub_cl = 0u;
+
+    /* Pass 0: find /DCIM */
+    if (is_fat32) {
+        uint32_t cl = root_clus;
+        for (uint32_t ci = 0u; ci < 16u && cl >= 2u && !dcim_cl; ci++) {
+            uint64_t cl_off = data_off + (uint64_t)(cl - 2u) * (uint64_t)clus_bytes;
+            uint32_t max_b = clus_bytes > 262144u ? 262144u : clus_bytes;
+            for (uint32_t off = 0u; off < max_b && !dcim_cl; off += 4096u) {
+                uint32_t chunk = (max_b - off > 4096u) ? 4096u : (max_b - off);
+                if (!raw_read_exact(fd, cl_off + off, io, chunk)) return;
+                for (uint32_t pos = 0u; pos + 32u <= chunk; pos += 32u) {
+                    const uint8_t *e = io + pos;
+                    if (e[0] == 0x00u) goto fat_dcim_found;
+                    if (e[0] == 0xe5u || e[11] == 0x0fu) continue;
+                    char sname[16]; fat_build_83(e, sname);
+                    if ((e[11] & 0x10u) && ascii_ieq(sname, "DCIM")) {
+                        dcim_cl = ((uint32_t)rd16_le(e + 20u) << 16) | (uint32_t)rd16_le(e + 26u);
+                        break;
+                    }
+                }
+            }
+            cl = fat32_next_clus(fd, fat_off, cl);
+        }
+    } else if (fatsz16 != 0u && root_ent != 0u) {
+        uint64_t root_off = fat_off + (uint64_t)nfats * (uint64_t)fatsz16 * (uint64_t)bps;
+        uint32_t root_bytes = (uint32_t)root_ent * 32u;
+        if (root_bytes > 65536u) root_bytes = 65536u;
+        for (uint32_t off = 0u; off < root_bytes && !dcim_cl; off += 4096u) {
+            uint32_t chunk = (root_bytes - off > 4096u) ? 4096u : (root_bytes - off);
+            if (!raw_read_exact(fd, root_off + off, io, chunk)) return;
+            for (uint32_t pos = 0u; pos + 32u <= chunk; pos += 32u) {
+                const uint8_t *e = io + pos;
+                if (e[0] == 0x00u) goto fat_dcim_found;
+                if (e[0] == 0xe5u || e[11] == 0x0fu) continue;
+                char sname[16]; fat_build_83(e, sname);
+                if ((e[11] & 0x10u) && ascii_ieq(sname, "DCIM")) {
+                    dcim_cl = (uint32_t)rd16_le(e + 26u);
+                    break;
+                }
+            }
+        }
+    }
+fat_dcim_found:
+    if (dcim_cl < 2u) return;
+
+    /* Pass 1: find highest xxxMSDCF subdir inside /DCIM */
+    for (uint32_t cl = dcim_cl, ci = 0u; ci < 16u && cl >= 2u; ci++) {
+        uint64_t cl_off = data_off + (uint64_t)(cl - 2u) * (uint64_t)clus_bytes;
+        uint32_t max_b = clus_bytes > 262144u ? 262144u : clus_bytes;
+        for (uint32_t off = 0u; off < max_b; off += 4096u) {
+            uint32_t chunk = (max_b - off > 4096u) ? 4096u : (max_b - off);
+            if (!raw_read_exact(fd, cl_off + off, io, chunk)) return;
+            for (uint32_t pos = 0u; pos + 32u <= chunk; pos += 32u) {
+                const uint8_t *e = io + pos;
+                if (e[0] == 0x00u) goto fat_sub_found;
+                if (e[0] == 0xe5u || e[11] == 0x0fu) continue;
+                char sname[16]; fat_build_83(e, sname);
+                if ((e[11] & 0x10u) && is_dcim_subdir(sname)) {
+                    char up[16]; str_upper_copy(up, sname, 8u);
+                    if (!ctx->best_dir[0] || strcmp(up, ctx->best_dir) > 0) {
+                        memcpy(ctx->best_dir, up, 9u);
+                        sub_cl = is_fat32
+                            ? (((uint32_t)rd16_le(e + 20u) << 16) | (uint32_t)rd16_le(e + 26u))
+                            : (uint32_t)rd16_le(e + 26u);
+                    }
+                }
+            }
+        }
+        cl = is_fat32 ? fat32_next_clus(fd, fat_off, cl) : fat16_next_clus(fd, fat_off, cl);
+    }
+fat_sub_found:
+    if (sub_cl < 2u) return;
+
+    /* Pass 2: find highest 8.3 *.JPG inside subdir */
+    for (uint32_t cl = sub_cl, ci = 0u; ci < 64u && cl >= 2u; ci++) {
+        uint64_t cl_off = data_off + (uint64_t)(cl - 2u) * (uint64_t)clus_bytes;
+        uint32_t max_b = clus_bytes > 262144u ? 262144u : clus_bytes;
+        for (uint32_t off = 0u; off < max_b; off += 4096u) {
+            uint32_t chunk = (max_b - off > 4096u) ? 4096u : (max_b - off);
+            if (!raw_read_exact(fd, cl_off + off, io, chunk)) return;
+            for (uint32_t pos = 0u; pos + 32u <= chunk; pos += 32u) {
+                const uint8_t *e = io + pos;
+                if (e[0] == 0x00u) return;
+                if (e[0] == 0xe5u || e[11] == 0x0fu || (e[11] & 0x18u)) continue;
+                char sname[16]; fat_build_83(e, sname);
+                if (is_dcim_jpg(sname)) {
+                    char up[16]; str_upper_copy(up, sname, 12u);
+                    if (!ctx->best_file[0] || strcmp(up, ctx->best_file) > 0) {
+                        memcpy(ctx->best_file, up, 13u);
+                    }
+                }
+            }
+        }
+        cl = is_fat32 ? fat32_next_clus(fd, fat_off, cl) : fat16_next_clus(fd, fat_off, cl);
+    }
+}
+
+static void scan_part_dcim(int fd, uint64_t part_off, DcimScanCtx *ctx) {
+    uint8_t vbr[512];
+    if (!raw_read_exact(fd, part_off, vbr, 512u)) return;
+    if (memcmp(vbr + 3, "EXFAT   ", 8) == 0) {
+        scan_exfat_dcim(fd, part_off, vbr, ctx);
+    } else if (memcmp(vbr + 82, "FAT32   ", 8) == 0 ||
+               memcmp(vbr + 54, "FAT16   ", 8) == 0 ||
+               memcmp(vbr + 54, "FAT12   ", 8) == 0 ||
+               (vbr[510] == 0x55u && vbr[511] == 0xaau)) {
+        scan_fat_dcim(fd, part_off, vbr, ctx);
+    }
+}
+
+static void scan_raw_dev_dcim(const char *dev, DcimScanCtx *ctx) {
+    int fd = open(dev, O_RDONLY);
+    if (fd < 0) return;
+#ifndef __APPLE__
+    (void)posix_fadvise(fd, 0, 0, POSIX_FADV_DONTNEED);
+#endif
+    uint8_t lba0[512];
+    if (!raw_read_exact(fd, 0ULL, lba0, 512u)) { close(fd); return; }
+    if (memcmp(lba0 + 3, "EXFAT   ", 8) == 0) {
+        scan_exfat_dcim(fd, 0ULL, lba0, ctx);
+    } else if (memcmp(lba0 + 82, "FAT32   ", 8) == 0 ||
+               memcmp(lba0 + 54, "FAT16   ", 8) == 0 ||
+               memcmp(lba0 + 54, "FAT12   ", 8) == 0) {
+        scan_fat_dcim(fd, 0ULL, lba0, ctx);
+    } else if (lba0[510] == 0x55u && lba0[511] == 0xaau) {
+        int has_gpt = 0;
+        for (int p = 0; p < 4; p++) {
+            if (lba0[446 + p * 16 + 4] == 0xeeu) { has_gpt = 1; break; }
+        }
+        if (has_gpt) {
+            uint8_t gpt[512];
+            if (raw_read_exact(fd, 512ULL, gpt, 512u) && memcmp(gpt, "EFI PART", 8) == 0) {
+                uint64_t ent_lba = rd64_le(gpt + 72);
+                uint32_t n_ent = rd32_le(gpt + 80);
+                uint32_t ent_sz = rd32_le(gpt + 84);
+                if (n_ent > 8u) n_ent = 8u;
+                if (ent_sz >= 128u && ent_sz <= 512u) {
+                    for (uint32_t i = 0u; i < n_ent && !ctx->best_file[0]; i++) {
+                        uint8_t pe[128];
+                        if (!raw_read_exact(fd, ent_lba * 512ULL + (uint64_t)i * ent_sz, pe, 128u)) break;
+                        uint64_t first_lba = rd64_le(pe + 32);
+                        if (first_lba > 0ULL) scan_part_dcim(fd, first_lba * 512ULL, ctx);
+                    }
+                }
+            }
+        } else {
+            int any_part = 0;
+            for (int p = 0; p < 4 && !ctx->best_file[0]; p++) {
+                const uint8_t *pe = lba0 + 446 + p * 16;
+                uint32_t lba = rd32_le(pe + 8);
+                if (pe[4] != 0u && lba > 0u) {
+                    any_part = 1;
+                    scan_part_dcim(fd, (uint64_t)lba * 512ULL, ctx);
+                }
+            }
+            if (!any_part) scan_fat_dcim(fd, 0ULL, lba0, ctx);
+        }
+    }
+    close(fd);
+}
+
+static int run_newest_dcim(const char *explicit_dev) {
+    DcimScanCtx ctx;
+    memset(&ctx, 0, sizeof(ctx));
+    if (explicit_dev && explicit_dev[0]) {
+        scan_raw_dev_dcim(explicit_dev, &ctx);
+    } else {
+        static const char *const raw_devs[] = {
+            "/dev/mmca1", "/dev/mmca",
+            "/dev/mmcblk0p1", "/dev/mmcblk0",
+        };
+        for (size_t i = 0; i < sizeof(raw_devs) / sizeof(raw_devs[0]) && !ctx.best_file[0]; i++) {
+            scan_raw_dev_dcim(raw_devs[i], &ctx);
+        }
+    }
+    if (!ctx.best_dir[0] || !ctx.best_file[0]) return 1;
+    write_str(ctx.best_dir);
+    write_str("/");
+    write_str(ctx.best_file);
+    write_str("\n");
+    return 0;
+}
+
 int main(int argc, char **argv) {
+    if (argc >= 2 && strcmp(argv[1], "--newest-dcim") == 0) {
+        return run_newest_dcim(argc >= 3 ? argv[2] : NULL);
+    }
     if (argc >= 2 && strcmp(argv[1], "--sd-guard") == 0) {
         return run_sd_guard(argc >= 3 ? argv[2] : NULL);
     }
