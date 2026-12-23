@@ -63,6 +63,8 @@ def build_boot_tar_gz() -> tuple[bytes, list[dict]]:
         ("DoubleExp_2021.mod", MODS_OUT / "release" / "DoubleExp_2021.mod", 0o644, "mod_2021"),
         ("LutSwipe_2019.mod", MODS_OUT / "release" / "LutSwipe_2019.mod", 0o644, "mod_2019"),
         ("LutSwipe_2021.mod", MODS_OUT / "release" / "LutSwipe_2021.mod", 0o644, "mod_2021"),
+        ("FocusBracket_2019.mod", MODS_OUT / "release" / "FocusBracket_2019.mod", 0o644, "mod_2019"),
+        ("FocusBracket_2021.mod", MODS_OUT / "release" / "FocusBracket_2021.mod", 0o644, "mod_2021"),
         ("dexp_worker.elf", MODS_OUT / "dexp_worker.elf", 0o755, "helper"),
         ("pcm/a6400-charo-connect.pcm", pcm_dir / "a6400-charo-connect.pcm", 0o644, "pcm"),
         ("pcm/a6400-charo-shutter.pcm", pcm_dir / "a6400-charo-shutter.pcm", 0o644, "pcm"),
@@ -323,6 +325,9 @@ if test "$LIBOBJ_REV" = "2019" || test "$LIBOBJ_REV" = "2021"; then
     fi
     if test -f "$STAGE/LutSwipe_${{LIBOBJ_REV}}.mod"; then
         "$BB" cp "$STAGE/LutSwipe_${{LIBOBJ_REV}}.mod" "$RAM/mods/LutSwipe.mod" || fail stage_ls_mod
+    fi
+    if test -f "$STAGE/FocusBracket_${{LIBOBJ_REV}}.mod"; then
+        "$BB" cp "$STAGE/FocusBracket_${{LIBOBJ_REV}}.mod" "$RAM/mods/FocusBracket.mod" || fail stage_fb_mod
     fi
     if test -f "$STAGE/dexp_worker.elf"; then
         "$BB" cp "$STAGE/dexp_worker.elf" "$RAM/mods/dexp_worker.elf" || fail stage_dexp_worker

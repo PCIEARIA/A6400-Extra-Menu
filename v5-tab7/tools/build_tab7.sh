@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Build Sony ILCE-6400 (FW 2.00, 2019 & 2021 Universal) V5.5.1-Hotfix Tab 7 (Mods Loader v2)
+# Build Sony ILCE-6400 (FW 2.00, 2019 & 2021 Universal) V5.6.0-FocusBracket Tab 7 (Mods Loader v2)
 # Requirements:
 #   - Python 3.10+
 #   - Zig compiler (`zig` in PATH or `python3 -m ziglang`, e.g. `pip install ziglang`)
@@ -383,7 +383,40 @@ check_elf_syms "$OUT/ls_2021.elf"
     --reloc-layout "$MLV2_SRC/reference_layout_ilce6400.txt" \
     --out "$OUT/release/LutSwipe_2021.mod" > "$OUT/ls_2021_pack.json"
 
-# 16. Build freekb.elf (--sd-guard exFAT/FAT32/FAT16 killswitch + --scan-wav) & reset_stock_isp.elf helpers
+# 16. Build FocusBracket_2019.mod & FocusBracket_2021.mod (V5.6.0+ Native Focus Bracketing, default OFF)
+zig_cc "${common[@]}" -fpie -fvisibility=hidden -I"$MODS_SRC" -c "$MODS_SRC/focus_bracket.c" -o "$OUT/fb_2019.o"
+check_relocs_and_syms "$OUT/fb_2019.o"
+zig_ld --build-id=none --no-gc-sections -T "$MLV2_SRC/mod_v2.ld" "$OUT/fb_2019.o" -o "$OUT/fb_2019.elf"
+check_elf_syms "$OUT/fb_2019.elf"
+"$PY" "$TOOLS_DIR/pack_mod_v2.py" --elf "$OUT/fb_2019.elf" --name "對焦包圍" \
+    --on fb_on --off fb_off --bss 32 \
+    --hook "0x065bf51c:2de9f04f0d46f5498fb00446:fb_write_still_hook" \
+    --reloc-layout "$MLV2_SRC/reference_layout_ilce6400.txt" \
+    --submenu-bss-off 0 --submenu-cfg fb_cfg_changed \
+    --submenu-item "拍攝模式:0:風光 5 張|微距 40 張|自訂參數" \
+    --submenu-item "步進寬度:2:1 (最細)|2|4 (預設)|6|8|10 (最寬)" \
+    --submenu-item "拍攝張數:0:5|15|35|40|60|100" \
+    --submenu-item "對焦順序:0:0 -> +|0 -> - -> +" \
+    --submenu-item "拍攝間隔:0:最短間隔|1s|2s|3s|5s|10s" \
+    --out "$OUT/release/FocusBracket_2019.mod" > "$OUT/fb_2019_pack.json"
+
+zig_cc "${common[@]}" -fpie -fvisibility=hidden -DLIBOBJ_2021 -I"$MODS_SRC" -c "$MODS_SRC/focus_bracket.c" -o "$OUT/fb_2021.o"
+check_relocs_and_syms "$OUT/fb_2021.o"
+zig_ld --build-id=none --no-gc-sections -T "$MLV2_SRC/mod_v2.ld" "$OUT/fb_2021.o" -o "$OUT/fb_2021.elf"
+check_elf_syms "$OUT/fb_2021.elf"
+"$PY" "$TOOLS_DIR/pack_mod_v2.py" --elf "$OUT/fb_2021.elf" --name "對焦包圍" \
+    --on fb_on --off fb_off --bss 32 \
+    --hook "0x065bf4ac:2de9f04f0d46f5498fb00446:fb_write_still_hook" \
+    --reloc-layout "$MLV2_SRC/reference_layout_ilce6400.txt" \
+    --submenu-bss-off 0 --submenu-cfg fb_cfg_changed \
+    --submenu-item "拍攝模式:0:風光 5 張|微距 40 張|自訂參數" \
+    --submenu-item "步進寬度:2:1 (最細)|2|4 (預設)|6|8|10 (最寬)" \
+    --submenu-item "拍攝張數:0:5|15|35|40|60|100" \
+    --submenu-item "對焦順序:0:0 -> +|0 -> - -> +" \
+    --submenu-item "拍攝間隔:0:最短間隔|1s|2s|3s|5s|10s" \
+    --out "$OUT/release/FocusBracket_2021.mod" > "$OUT/fb_2021_pack.json"
+
+# 17. Build freekb.elf (--sd-guard exFAT/FAT32/FAT16 killswitch + --scan-wav) & reset_stock_isp.elf helpers
 zig_cc -target arm-linux-musleabi -static -Os -s -ffunction-sections -fdata-sections -Wl,--gc-sections \
     -Wall -Wextra -Werror -mcpu=cortex_a5 -mfloat-abi=softfp \
     "$TOOLS_DIR/freekb.c" -o "$OUT/freekb.elf"
@@ -393,7 +426,7 @@ zig_cc -target arm-linux-gnueabi -mcpu=cortex_a5 -mfloat-abi=softfp \
     -Wl,--gc-sections -ffunction-sections -fdata-sections \
     -I"$MODS_SRC" "$TOOLS_DIR/reset_stock_isp.c" -o "$OUT/reset_stock_isp.elf"
 
-echo "=== BUILD V5.5.1-HOTFIX TAB 7 OK ($OUT) ==="
+echo "=== BUILD V5.6.0-FOCUSBRACKET TAB 7 OK ($OUT) ==="
 ls -lh "$MLV2_OUT/core.bin" "$MLV2_OUT/mlv2.req" "$MLV2_OUT/mlv2_guard_compact.elf" \
        "$OUT/freekb.elf" "$OUT/dexp_worker.elf" "$OUT/reset_stock_isp.elf" \
        "$OUT"/*.mod "$OUT"/release/*.mod "$OUT"/lut_packs/*.bin

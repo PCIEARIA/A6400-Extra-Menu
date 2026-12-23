@@ -323,6 +323,20 @@ static const char *tr_text(const char *s, int lang) {
     if (!ml_strcmp(s, "連續兩張組"))     return lang == LANG_ZH_CN ? "连续两张组" : "Continuous";
     if (!ml_strcmp(s, "取景疊層"))       return lang == LANG_ZH_CN ? "取景叠层" : "Ghost Overlay";
     if (!ml_strcmp(s, "半透明40%"))      return lang == LANG_ZH_CN ? "半透明40%" : "40% Ghost";
+    /* FocusBracket submenu labels & options */
+    if (!ml_strcmp(s, "對焦包圍"))       return lang == LANG_ZH_CN ? "对焦包围" : "Focus Bracket";
+    if (!ml_strcmp(s, "拍攝模式"))       return lang == LANG_ZH_CN ? "拍摄模式" : "Mode";
+    if (!ml_strcmp(s, "風光 5 張"))      return lang == LANG_ZH_CN ? "风光 5 张" : "Landscape (5)";
+    if (!ml_strcmp(s, "微距 40 張"))     return lang == LANG_ZH_CN ? "微距 40 张" : "Macro (40)";
+    if (!ml_strcmp(s, "自訂參數"))       return lang == LANG_ZH_CN ? "自定义参数" : "Custom";
+    if (!ml_strcmp(s, "步進寬度"))       return lang == LANG_ZH_CN ? "步进宽度" : "Step Width";
+    if (!ml_strcmp(s, "1 (最細)"))       return lang == LANG_ZH_CN ? "1 (最细)" : "1 (Narrow)";
+    if (!ml_strcmp(s, "4 (預設)"))       return lang == LANG_ZH_CN ? "4 (默认)" : "4 (Default)";
+    if (!ml_strcmp(s, "10 (最寬)"))      return lang == LANG_ZH_CN ? "10 (最宽)" : "10 (Wide)";
+    if (!ml_strcmp(s, "拍攝張數"))       return lang == LANG_ZH_CN ? "拍摄张数" : "Shots";
+    if (!ml_strcmp(s, "對焦順序"))       return lang == LANG_ZH_CN ? "对焦顺序" : "Order";
+    if (!ml_strcmp(s, "拍攝間隔"))       return lang == LANG_ZH_CN ? "拍摄间隔" : "Interval";
+    if (!ml_strcmp(s, "最短間隔"))       return lang == LANG_ZH_CN ? "最短间隔" : "Shortest";
     /* FilmSimLUT badge fallback */
     if (!ml_strcmp(s, "原廠關閉"))       return lang == LANG_ZH_CN ? "原厂关闭" : "Stock OFF";
     return s;
