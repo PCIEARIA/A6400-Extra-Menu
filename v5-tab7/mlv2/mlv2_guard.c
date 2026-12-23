@@ -154,7 +154,9 @@ static int kernel_resident(const char *tid) {
     char *end;
     unsigned long utime = strtoul(p, &end, 10);
     if (end == p || (*end != ' ' && *end)) return -1;
-    return utime == 0 ? 1 : -1;
+    /* On real ILCE-6400 hardware, psm_dig_level_m runs in userspace (utime > 0, wchan=osal_rcv_msg_tmo)
+     * and must be frozen normally (return 0). Only skip when truly kernel-resident (utime == 0, e.g. QEMU). */
+    return utime == 0 ? 1 : 0;
 }
 #endif
 
