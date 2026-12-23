@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Build Sony ILCE-6400 (FW 2.00, 2019 & 2021 Universal) V5.6.0-FocusBracket Tab 7 (Mods Loader v2)
+# Build Sony ILCE-6400 (FW 2.00, 2019 & 2021 Universal) V5.6.1-GuardFix Tab 7 (Mods Loader v2)
 # Requirements:
 #   - Python 3.10+
 #   - Zig compiler (`zig` in PATH or `python3 -m ziglang`, e.g. `pip install ziglang`)
@@ -426,7 +426,7 @@ zig_cc -target arm-linux-gnueabi -mcpu=cortex_a5 -mfloat-abi=softfp \
     -Wl,--gc-sections -ffunction-sections -fdata-sections \
     -I"$MODS_SRC" "$TOOLS_DIR/reset_stock_isp.c" -o "$OUT/reset_stock_isp.elf"
 
-echo "=== BUILD V5.6.0-FOCUSBRACKET TAB 7 OK ($OUT) ==="
+echo "=== BUILD V5.6.1-GUARDFIX TAB 7 OK ($OUT) ==="
 ls -lh "$MLV2_OUT/core.bin" "$MLV2_OUT/mlv2.req" "$MLV2_OUT/mlv2_guard_compact.elf" \
        "$OUT/freekb.elf" "$OUT/dexp_worker.elf" "$OUT/reset_stock_isp.elf" \
        "$OUT"/*.mod "$OUT"/release/*.mod "$OUT"/lut_packs/*.bin

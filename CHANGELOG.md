@@ -3,9 +3,20 @@
 本文件記錄 **A6400 Extra-Menu** 各版本在 Sony ILCE-6400 / ILCE-6100 實機與主機端的功能演進、效能調校、重大問題修復與驗證紀錄。
 
 > **🧭 三條官方發佈路線**：
-> - **`V x.xx`（全功能正式主線）**：收錄完整 Tab 7 全模組（最新：`V5.6.0-FocusBracket`）。
+> - **`V x.xx`（全功能正式主線）**：收錄完整 Tab 7 全模組（最新：`V5.6.1-GuardFix`）。
 > - **`V Test`（實驗嘗鮮分支）**：前沿高風險功能試作 Pre-release（最新：`V.Test 2`）。
 > - **`V Lite`（純 LUT 精簡線）**：只保留膠片模擬 LUT 相關模組，**後續僅更新與 LUT 膠片模擬相關的項目**（首發：`V Lite V1` / `v.lite-1`）。
+
+---
+
+## [V5.6.1-GuardFix] (`v5.6.1-guardfix`) - 2026-12-23（🛡️ `mlv2_guard` 執行緒凍結＋訊號保留＋逆序 `hooks_revert` 底層穩定性加固，2021 實機冷開機滿分驗收！）
+
+- **底層載入器穩定性強化（`mlv2_guard.c` & `core_qemu.c`）**：
+  1. **防 `psm_dig_level_m` 凍結卡死（實體機優化修正版）**：引入 `MLV2_FREEZE_SKIP_COMM "psm_dig_level_m"` 與 `kernel_resident()` 檢查，並依實體 2021 ILCE-6400 實測結果修正為 **`return utime == 0 ? 1 : 0;`**（僅在真正內核常駐 `utime == 0` 時跳過，實體機 `utime > 0` 正常凍結掛載，徹底避免上游 PR #8 原碼在實體機誤報 `MLV2_RESULT=-96` 導致 Tab 7 消失；此發現已同步回饋至上游 `AlphaPrism-dev/prism-loader#8`）。
+  2. **`PTRACE` 訊號保留與部分字組安全寫入**：`freeze()` / `resume()` 新增 `stop_sig[512]` 訊號保留，避免凍結期間丟失系統真實訊號；`poke()` 補強部分字組讀改寫保護。
+  3. **逆序還原掛鉤（`hooks_revert()`）**：由正序改為逆序（`for (uint32_t h = upto; h-- > 0; )`），確保多掛鉤模組關閉或回滾時先復原跳轉再復原 cave，杜絕競態風險。
+- **完整保留 `V5.6.0-FocusBracket` 全部 13 個 Tab 7 模組**：含原生機身對焦包圍（`FocusBracket`）、WBI 喚醒修復、右滑 LUT（`LutSwipe`）、雙重曝光 40% 鬼影（`DoubleExp`）、靜音快門解鎖、SD `/SOUNDS/` 5 槽免轉碼 WAV、電影 10b 4:2:2、UI 60fps、螢幕校色與 5GHz Wi-Fi。
+- **建置資訊**：`package_id = 9db15f4631e3f21e`，`a6400-film-boot-v15.tar = 206,836 B`（`201.99 KiB < 256 KiB`），`mlv2_guard_compact.elf = 61,016 B`，`core.bin = 28,116 B`；2021 實機冷開機 `--diag` 實證 `FREEZE skip=0 comm=psm_dig_level_m` → `FREEZE threads=176` → `RESUME count=176 result=0` → `TAB7_MLV2_BOOT_OK`、`BOOT_GUARD=clean`。
 
 ---
 

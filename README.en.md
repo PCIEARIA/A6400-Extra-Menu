@@ -32,15 +32,17 @@
 | Category | Links |
 | :--- | :--- |
 | **Other Versions &amp; Bodies** | [🛡️ V5.4.5 (Legacy Stable)](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.4.5-universal) · [👆 V5.2.7 (Last Menu-Touch)](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.2.7-universal) · [📷 A6100 V5.3.2 Universal (S-Log/PP Unlock)](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.3.2-a6100-universal) |
-| **Tools &amp; Guides** | [🩺 Stock Color Reset](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/download/v5.6.0-focusbracket/A6400-Factory-Color-Reset-Patch-NoWSL-WSL2.zip) · [🎨 10 Film Showcase](#-built-in-10-film-simulations-family-showcase) · [🎬 Video &amp; Safety Guide](docs/V5.4.2-Video-and-Safety-Guide.en.md) · [🍎 macOS AI Installer](skills/macos-install/SKILL.md) · [📖 Docs &amp; Guide](docs/部署與操作規範.md) |
+| **Tools &amp; Guides** | [🩺 Stock Color Reset](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/download/v5.6.1-guardfix/A6400-Factory-Color-Reset-Patch-NoWSL-WSL2.zip) · [🎨 10 Film Showcase](#-built-in-10-film-simulations-family-showcase) · [🎬 Video &amp; Safety Guide](docs/V5.4.2-Video-and-Safety-Guide.en.md) · [🍎 macOS AI Installer](skills/macos-install/SKILL.md) · [📖 Docs &amp; Guide](docs/部署與操作規範.md) |
 
 </details>
 
 </div>
 
 > [!IMPORTANT]
-> **🔭 New Official Mainline Release [`V5.6.0-FocusBracket`](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.6.0-focusbracket) (`package_id: 55106745ccd16490`) — Native In-Camera Focus Bracketing on Sony α6400!**
-> - **✨ Headline Feature — Native Focus Bracketing (`FocusBracket_2019/2021.mod`, `3.2 KB`)**:
+> **🛡️ Latest Official Mainline Release [`V5.6.1-GuardFix`](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.6.1-guardfix) (`package_id: 9db15f4631e3f21e`) — Hardened `mlv2` Loader + Native In-Camera Focus Bracketing!**
+> - **🛡️ `V5.6.1` Core Stability Hardening (Verified on Physical 2021 ILCE-6400 Cold Boot)**:
+>   - Hardened `mlv2_guard` thread freezing (`psm_dig_level_m` `utime == 0` kernel-resident skip with normal userspace freeze on physical silicon, `stop_sig` signal preservation across `PTRACE_ATTACH`/`DETACH`, partial-word `poke()`) + reverse-order `hooks_revert()` in `core.bin`.
+> - **🔭 Includes `V5.6.0` Headline Feature — Native Focus Bracketing (`FocusBracket_2019/2021.mod`, `3.2 KB`)**:
 >   1. **Real Lens Motor Stepping + Full-Res RAW / JPEG**: Fires physical shutter via OSAL `InfraInput (0x7A0020)`, synchronizes per-shot completion via `WriteStillComp`, and drives AF E-mount lens focus motor directly via `ObjCamera` — **hardware-verified on 2021 A6400** with real progressive focus plane stepping and automatic `DOFF` reset when done.
 >   2. **5 Trilingual Submenu Controls**: `Shoot Mode` (`Landscape 5` / `Macro 40` / `Custom`), `Step Width` (`1 (Fine)` .. `10 (Wide)`), `Shot Count` (`5` .. `100`), `Focus Order` (`0 -> +` / `0 -> - -> +`), and `Interval` (`Shortest` .. `10s`).
 >   3. **Recommended Workflow**: Mount an **AF-capable E-mount lens**, switch camera to **`MF` (Manual Focus)** and focus on the closest edge of your subject (prevents AF from pulling focus back each shot), then turn `Focus Bracket` ON in Tab 7!
@@ -48,7 +50,7 @@
 
 > [!NOTE]
 > **🧭 Three Official Release Tracks (see [Official Wiki](https://github.com/PCIEARIA/A6400-Extra-Menu/wiki))**
-> 1. **`V x.xx` (Full Mainline Track — current: [`v5.6.0-focusbracket`](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.6.0-focusbracket))**: Full Tab 7 suite (Live Film LUTs, **Native Focus Bracketing**, Native Double Exposure + Ghost Overlay, Right-Edge `LutSwipe`, 3-Sound / SD WAV Shutter, Cine 10-bit 4:2:2, Silent Shutter Unlock, UI 60fps, DisplayCal, 5GHz Wi-Fi, etc.).
+> 1. **`V x.xx` (Full Mainline Track — current: [`v5.6.1-guardfix`](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.6.1-guardfix))**: Full Tab 7 suite (Live Film LUTs, **Native Focus Bracketing**, Native Double Exposure + Ghost Overlay, Right-Edge `LutSwipe`, 3-Sound / SD WAV Shutter, Cine 10-bit 4:2:2, Silent Shutter Unlock, UI 60fps, DisplayCal, 5GHz Wi-Fi, etc.).
 > 2. **`V Test` (Experimental Track — current: [`v.test-2`](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v.test-2))**: High-risk / cutting-edge Pre-release experiments for advanced testers only.
 > 3. **`V Lite` (Pure LUT Track — current: [`v.lite-1`](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v.lite-1) ⭐ NEW)**: **Contains ONLY Film Simulation LUT features** (`FilmSimLUT` + `SD_LUT_Pack` + right-edge `LutSwipe` + `SafeReset`). Over 55% smaller (`91 KB` boot bundle), zero audio/video/double-exposure/focus-bracketing/overclock hooks — **future updates on this track will exclusively focus on LUT film simulation**!
 
@@ -130,11 +132,11 @@
 
 | Package | Platform | Download |
 | :--- | :--- | :--- |
-| **V5.6.0-FocusBracket (Win No-WSL, Latest)** | Windows 10 / 11 (No WSL needed) | Native FocusBracket + WBI Fix + LutSwipe + DoubleExp (2021 verified, ⚠️2019 untested) 👉 **[Download Win-NoWSL](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/download/v5.6.0-focusbracket/A6400-Tab7-LUT-3Sound-Win-NoWSL-V5.6.0-FocusBracket.zip)** |
-| **V5.6.0-FocusBracket (WSL2 One-Click, Latest)** | Windows 10 / 11 (Recommended on Win11) | Zero Windows driver swaps, auto-restores Mass Storage (2021 verified, ⚠️2019 untested) 👉 **[Download WSL2](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/download/v5.6.0-focusbracket/A6400-Tab7-LUT-3Sound-WSL2-OneClick-V5.6.0-FocusBracket.zip)** |
+| **V5.6.1-GuardFix (Win No-WSL, Latest)** | Windows 10 / 11 (No WSL needed) | Hardened `mlv2` + FocusBracket + WBI Fix + LutSwipe + DoubleExp (2021 verified, ⚠️2019 untested) 👉 **[Download Win-NoWSL](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/download/v5.6.1-guardfix/A6400-Tab7-LUT-3Sound-Win-NoWSL-V5.6.1-GuardFix.zip)** |
+| **V5.6.1-GuardFix (WSL2 One-Click, Latest)** | Windows 10 / 11 (Recommended on Win11) | Zero Windows driver swaps, auto-restores Mass Storage (2021 verified, ⚠️2019 untested) 👉 **[Download WSL2](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/download/v5.6.1-guardfix/A6400-Tab7-LUT-3Sound-WSL2-OneClick-V5.6.1-GuardFix.zip)** |
 | **V5.4.5-Universal (Dual-Batch Legacy Stable)** | ILCE-6400 2019 & 2021 Universal | Proven 2019 & 2021 stable baseline (recommended conservative choice for 2019) 👉 **[V5.4.5-Universal Release](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.4.5-universal)** |
 | **A6100 V5.3.2 Universal (2019 + 2021)** | **ILCE-6100 FW 1.00 (2019 & 2021 revs)** | S-Log / PP Unlock + Tab 7 mods + auto-detect dual-batch + SD Pull-to-Stop (**NOT for A6400**) 👉 **[A6100 Universal Release](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.3.2-a6100-universal)** |
-| **Factory Color Reset Patch (15 KB)** | Win No-WSL & WSL2 Universal | Clears DRAM ISP `RefAdr0` / `CC_TUNING` & self-deletes all mod residues 👉 **[Download Reset Patch](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/download/v5.6.0-focusbracket/A6400-Factory-Color-Reset-Patch-NoWSL-WSL2.zip)** |
+| **Factory Color Reset Patch (15 KB)** | Win No-WSL & WSL2 Universal | Clears DRAM ISP `RefAdr0` / `CC_TUNING` & self-deletes all mod residues 👉 **[Download Reset Patch](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/download/v5.6.1-guardfix/A6400-Factory-Color-Reset-Patch-NoWSL-WSL2.zip)** |
 | **V4.3 SLEM (Standalone Overlay)** | A6400 / A6100 / A6600 | 2×2 grid overlay, 1.7MP/6MP/12MP LUT Gallery & Double Exposure 👉 **[Browse Releases](https://github.com/PCIEARIA/A6400-Extra-Menu/releases)** |
 
 ![Method 1 Win-NoWSL vs Method 2 WSL2-OneClick Comparison](docs/images/a6400-wsl2-vs-nowsl.png)

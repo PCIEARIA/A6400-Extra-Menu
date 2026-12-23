@@ -32,15 +32,17 @@
 | 分类 | 链接 |
 | :--- | :--- |
 | **历史与跨机型版本** | [🛡️ V5.4.5（双批次旧稳版）](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.4.5-universal) · [👆 V5.2.7（最后菜单触控版）](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.2.7-universal) · [📷 A6100 V5.3.2 Universal（S-Log/PP 解锁）](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.3.2-a6100-universal) |
-| **实用工具与教程** | [🩺 原厂色彩还原包](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/download/v5.6.0-focusbracket/A6400-Factory-Color-Reset-Patch-NoWSL-WSL2.zip) · [🎨 10 款胶片样片](#-内置-10-款胶片模拟全家福对比) · [🎬 录影与安全指南](docs/V5.4.2-录影与安全设置说明.zh-CN.md) · [🍎 macOS AI 一键刷机](skills/macos-install/SKILL.md) · [📖 安装与排错指南](docs/部署與操作規範.md) |
+| **实用工具与教程** | [🩺 原厂色彩还原包](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/download/v5.6.1-guardfix/A6400-Factory-Color-Reset-Patch-NoWSL-WSL2.zip) · [🎨 10 款胶片样片](#-内置-10-款胶片模拟全家福对比) · [🎬 录影与安全指南](docs/V5.4.2-录影与安全设置说明.zh-CN.md) · [🍎 macOS AI 一键刷机](skills/macos-install/SKILL.md) · [📖 安装与排错指南](docs/部署與操作規範.md) |
 
 </details>
 
 </div>
 
 > [!IMPORTANT]
-> **🔭 全新正式版 [`V5.6.0-FocusBracket`](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.6.0-focusbracket)（`package_id: 55106745ccd16490`）— Sony α6400 首度解锁「原生机身对焦包围（Focus Bracketing）」！**
-> - **✨ 本版重磅新功能 — 原生机身对焦包围（`FocusBracket_2019/2021.mod`，仅 `3.2 KB`）**：
+> **🛡️ 最新正式版 [`V5.6.1-GuardFix`](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.6.1-guardfix)（`package_id: 9db15f4631e3f21e`）— 底层 `mlv2` 加载器稳定性加固 ＋ 原生机身对焦包围（Focus Bracketing）！**
+> - **🛡️ `V5.6.1` 底层稳定性更新（2021 实机冷开机 `--diag` 满分验收）**：
+>   - 强化 `mlv2_guard` 线程冻结保护（智能识别 `psm_dig_level_m` 内核／用户态状态，实体机正常冻结、零 `-96` 误报，并新增 `PTRACE` 信号保留 `stop_sig` 与部分字组安全写入）与 `core.bin` **逆序还原挂钩（`hooks_revert`）**，提升开机注入与多挂钩模组切换稳定度。
+> - **🔭 完整内置 `V5.6.0` 重磅功能 — 原生机身对焦包围（`FocusBracket_2019/2021.mod`，仅 `3.2 KB`）**：
 >   1. **真实镜头马达步进＋全分辨率 RAW / JPEG 直出**：通过 OSAL `InfraInput` 硬件队列原生释放快门、挂钩 `WriteStillComp` 逐张监听写卡并以 `ObjCamera` 直接驱动自动对焦 E 卡口镜头步进，**2021 实机已验证真实焦平面逐张推进**，拍完自动切回「关闭」。
 >   2. **内置 5 项三语子菜单**：`拍摄模式`（`风光 5 张` / `微距 40 张` / `自定义参数`）、`步进宽度`（`1 (最细)` ~ `10 (最宽)`）、`拍摄张数`（`5` ~ `100`）、`对焦顺序`（`0 -> +` / `0 -> - -> +`）、`拍摄间隔`（`最短间隔` ~ `10s`）。
 >   3. **最佳拍法提示**：搭配**支持自动对焦的 E 卡口镜头**，相机切换至 **`MF 手动对焦`** 并先对准最近处主体（避免 AF 每张重拉回原点），进 Tab 7 开启「对焦包围」后自动退出菜单并连续完成步进拍摄！
@@ -48,7 +50,7 @@
 
 > [!NOTE]
 > **🧭 项目三条发布路线说明（详见 [官方 Wiki](https://github.com/PCIEARIA/A6400-Extra-Menu/wiki)）**
-> 1. **`V x.xx`（全功能正式主线，现任 [`v5.6.0-focusbracket`](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.6.0-focusbracket)）**：收录完整 Tab 7 全套扩展模组（胶片模拟 LUT、**原生对焦包围**、双重曝光鬼影、右滑唤出 LUT、3 声快门／SD WAV、10-bit 4:2:2、静音快门解锁、UI 60fps、屏幕校色、5GHz Wi-Fi 等）。
+> 1. **`V x.xx`（全功能正式主线，现任 [`v5.6.1-guardfix`](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.6.1-guardfix)）**：收录完整 Tab 7 全套扩展模组（胶片模拟 LUT、**原生对焦包围**、双重曝光鬼影、右滑唤出 LUT、3 声快门／SD WAV、10-bit 4:2:2、静音快门解锁、UI 60fps、屏幕校色、5GHz Wi-Fi 等）。
 > 2. **`V Test`（实验尝鲜分支，现任 [`v.test-2`](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v.test-2)）**：高风险或前沿实验功能试作（Pre-release），仅供进阶玩家测试反馈，不作为日常稳定版。
 > 3. **`V Lite`（纯 LUT 精简线，现任 [`v.lite-1`](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v.lite-1) ⭐ 全新上线）**：**只保留与胶片模拟 LUT 相关的功能**（`FilmSimLUT` + `SD_LUT_Pack` + `LutSwipe` 右滑唤出 + `SafeReset`），核心包瘦身超过 55%（仅 `91 KB`），完全不加载双重曝光／对焦包围／快门音效／录像／屏幕超频等模组；**本路线后续也只更新与 LUT 胶片模拟相关的项目**，最适合只要直出胶片色彩、追求极致纯净与稳定的摄影师！
 
@@ -136,11 +138,11 @@
 
 | 套件版本 | 适用环境 | 说明与下载 |
 | :--- | :--- | :--- |
-| **V5.6.0-FocusBracket（免 WSL 版，最新正式版）** | Windows 10 / 11（免装 WSL） | 原生对焦包围＋WBI 修复＋右滑 LUT＋双重曝光（2021 实测通过，⚠️2019 未实测） 👉 **[下载 Win-NoWSL 版](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/download/v5.6.0-focusbracket/A6400-Tab7-LUT-3Sound-Win-NoWSL-V5.6.0-FocusBracket.zip)** |
-| **V5.6.0-FocusBracket（WSL2 一键版，最新正式版）** | Windows 10 / 11（推荐 Win11） | 免改 Windows USB 驱动、刷完自动恢复读卡器（2021 实测通过，⚠️2019 未实测） 👉 **[下载 WSL2 版](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/download/v5.6.0-focusbracket/A6400-Tab7-LUT-3Sound-WSL2-OneClick-V5.6.0-FocusBracket.zip)** |
+| **V5.6.1-GuardFix（免 WSL 版，最新正式版）** | Windows 10 / 11（免装 WSL） | `mlv2` 稳定性加固＋原生对焦包围＋WBI 修复＋右滑 LUT＋双重曝光（2021 实测通过，⚠️2019 未实测） 👉 **[下载 Win-NoWSL 版](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/download/v5.6.1-guardfix/A6400-Tab7-LUT-3Sound-Win-NoWSL-V5.6.1-GuardFix.zip)** |
+| **V5.6.1-GuardFix（WSL2 一键版，最新正式版）** | Windows 10 / 11（推荐 Win11） | 免改 Windows USB 驱动、刷完自动恢复读卡器（2021 实测通过，⚠️2019 未实测） 👉 **[下载 WSL2 版](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/download/v5.6.1-guardfix/A6400-Tab7-LUT-3Sound-WSL2-OneClick-V5.6.1-GuardFix.zip)** |
 | **V5.4.5-Universal（双批次旧稳版）** | ILCE-6400 2019 & 2021 通用 | 2019 & 2021 双批次长期实测稳定基线（2019 批次求稳推荐优先选用） 👉 **[前往 V5.4.5-Universal Release](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.4.5-universal)** |
 | **A6100 V5.3.2 Universal（2019 + 2021 通用）** | **ILCE-6100 FW 1.00（2019 & 2021 双批次）** | 解锁 S-Log / PP + Tab 7 模组 + 双批次自动识别 + 拔卡回原厂（**A6400 勿刷**） 👉 **[前往 A6100 Universal Release](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.3.2-a6100-universal)** |
-| **原厂色彩一键还原补丁（15 KB）** | 免 WSL / WSL2 通用 | 若在开启滤镜下回滚导致色彩残留，丢入安装包文件夹一键清零并自毁 👉 **[下载还原包](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/download/v5.6.0-focusbracket/A6400-Factory-Color-Reset-Patch-NoWSL-WSL2.zip)** |
+| **原厂色彩一键还原补丁（15 KB）** | 免 WSL / WSL2 通用 | 若在开启滤镜下回滚导致色彩残留，丢入安装包文件夹一键清零并自毁 👉 **[下载还原包](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/download/v5.6.1-guardfix/A6400-Factory-Color-Reset-Patch-NoWSL-WSL2.zip)** |
 | **V4.3 SLEM（独立浮层相册版）** | A6400 / A6100 / A6600 | 2×2 田字格浮层、1.7MP/6MP/12MP 套色相册与双重曝光 👉 **[前往历史 Releases](https://github.com/PCIEARIA/A6400-Extra-Menu/releases)** |
 
 ![安装方式一 Win-NoWSL 与 安装方式二 WSL2-OneClick 区别对比](docs/images/a6400-wsl2-vs-nowsl.png)
