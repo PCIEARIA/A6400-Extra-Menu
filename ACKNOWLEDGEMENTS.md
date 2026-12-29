@@ -2,9 +2,11 @@
 
 A6400 Extra-Menu 建立在相機研究社群累積的成果之上。從取得研究入口，到理解按鍵、畫面與檔案系統，每一步都受惠於前人願意公開的探索。
 
-特別感謝 **[ivica00](https://github.com/ivica00/sony-a6400-research)**。你的 A6400 研究與程式碼，為這個專案提供了重要的起點，也讓我們有機會沿着既有成果，繼續嘗試相機上的自製觸控選單。
+特別感謝 **[ivica00](https://github.com/ivica00/sony-a6400-research)** 與 **[AlphaPrism-dev（`prism-research` / `prism-loader` / `prism-mods`）](https://github.com/AlphaPrism-dev/prism-research)**。你們的 A6400 研究與開源程式碼（包含 `prism-loader` 執行緒保護與逆序復原設計思路），為這個專案提供了關鍵起點與持續演進的基石，也讓我們有機會沿着既有成果，不斷打磨相機上的原生 Tab 7 擴充選單。
 
 特別感謝 **[DevCrashDay](https://github.com/DevCrashDay/a6400)**。你的 homebrew 平台與「The Ritual」濾鏡方向，讓我們看見把拍攝後處理留在相機裡的可能，也啟發了這個專案希望實現的操作方式：直接在機身選單開關與選擇效果。
+
+特別感謝 **[dino2048](https://github.com/dino2048/zv-e10-toolkit)** 公開的 `zv-e10-toolkit` BootROM Fastboot 救磚方案與 `ZV-E10-Custom-LUT` ISP 色彩管線研究，為我們完善跨機型底層保護與 [A6400-SAVE-Kit](https://github.com/PCIEARIA/A6400-SAVE-Kit) 硬體救磚流程提供了寶貴參考。
 
 也感謝 **[ma1co 與 Sony-PMCA-RE 的貢獻者](https://github.com/ma1co/Sony-PMCA-RE)**，提供了本次研究使用的服務連線工具；感謝 **G'MIC** 與 **[YahiaAngelo/Film-Luts](https://github.com/YahiaAngelo/Film-Luts)** 整理與分享的 `.cube` 膠片 LUT 參考資源（因上游授權與著作權邊界考量，本公開版不隨附第三方 `.cube` 資產）；以及所有願意記錄測試、分享線索、指出錯誤的研究者與使用者。
 
@@ -12,7 +14,7 @@ A6400 Extra-Menu 建立在相機研究社群累積的成果之上。從取得研
 
 特別感謝 **阿杰** 貢獻 [《A6400-V3.x 升級工作流程與經驗教訓》](docs/A6400-V3.x升級工作流程與經驗教訓.md)（同一台 Sony A6400 連續四次跨版本實戰總結：V3.0 → V3.1 → V3.5.1 → V3.9），精準定位 Windows `oemXX.inf` 驅動包累積導致 Bulk 端點超時與上傳累計回顯錯位等核心痛點，直接促成 `oemXX.inf` 自動去重、逐塊獨立序號標記（`__PMCA_RC_C{idx}__`）與確認式安全補發機制的落地。
 
-特別感謝 **子康** 貢獻 Sony α6600（`ILCE-6600`）實機測試，成功於 α6600 上開機掛載 V4.2.1 SLEM、喚出 2×2 觸控浮層選單並完成套色轉檔寫入相冊（專案現正持續進行跨機型測試與優化）。
+特別感謝 **子康** 貢獻 Sony α6600（`ILCE-6600`）實機測試，成功於 α6600 上開機掛載 V4.2.1 SLEM、喚出 2×2 觸控浮層選單並完成套色轉檔寫入相冊；其後更完成 α6600 BootROM 硬體救磚全流程實證、紫色單排 Multi 15 針小板（`A5-GND`＋`Pin 7`）接線定位與 Windows `Zadig` 枚舉經驗整理，直接完善了 [A6400-SAVE-Kit](https://github.com/PCIEARIA/A6400-SAVE-Kit) 跨機型救磚指南。
 
 特別感謝 **杰** 提供 Sony α6400（`ILCE-6400` FW 2.00）原生 MENU 第 7 分頁（Tab 7）實機點亮與詳盡診斷測試，精準定位 `bootstrap-local.sh` `set -uf`（noglob）導致 `wait_im_timeout` 的根因，並協助發現 2021 後期出廠版 `libObj.so` 偏移差異，直接促成 2019／2021 雙版本通用開機包的落地。
 
@@ -26,7 +28,15 @@ A6400 Extra-Menu 建立在相機研究社群累積的成果之上。從取得研
 
 特別感謝 **十一**、**2010** 與 **活死人** 參與 `V5.2.7` 與 `V5.3.0` 實機點亮測試並回報實拍影片與日誌，協助完成藍牙觸發與長按 `MENU` 召喚 LUT 實機驗收、`DisplayCal` 螢幕校色驗證，以及 Tab 7 單選彈窗文字自癒修復。
 
-特別感謝代碼貢獻者 **[晓风晨语 (@dawnwindyj)](https://github.com/dawnwindyj)** 貢獻 [PR #25](https://github.com/PCIEARIA/A6400-Extra-Menu/pull/25) 完成 **Sony ILCE-6100（A6100 FW 1.00，2019 批次）** Tab 7 全套 8 模組與硬體 ISP / `RefAdr0` 3D LUT 完整移植、修復 `shutter_sound.c` 長按快捷鍵連發 hold 事件誤清零問題，並協助完成 `v5.3.0-a6100` 雙安裝包真機全功能驗收。
+特別感謝代碼貢獻者 **[晓风晨语 (@dawnwindyj)](https://github.com/dawnwindyj)** 貢獻 [PR #25](https://github.com/PCIEARIA/A6400-Extra-Menu/pull/25) 完成 **Sony ILCE-6100（A6100 FW 1.00，2019 批次）** Tab 7 全套 8 模組與硬體 ISP / `RefAdr0` 3D LUT 完整移植、修復 `shutter_sound.c` 長按快捷鍵連發 hold 事件誤清零問題，並於後續多輪真機反彙編實測中協助定位 `CautionCode`、匿名 `.bss` 與 `model68` 選單樹，直接促成 `v5.3.2-a6100-universal` **解鎖 S-Log / 圖片設定檔（PP）與 Gamma 顯示輔助** 落地。
+
+特別感謝代碼貢獻者 **[Merlin218 (@Merlin218)](https://github.com/Merlin218)** 貢獻 [PR #27](https://github.com/PCIEARIA/A6400-Extra-Menu/pull/27)，將 `C1`/`C2` 雙鍵事件正確成組並強化 LUT 快捷鍵狀態機，徹底解決長按自訂鍵召喚膠片選單時的偶發打斷問題。
+
+特別感謝代碼貢獻者 **[miaodaxia80-droid (@miaodaxia80-droid)](https://github.com/miaodaxia80-droid)** 透過 [Issue #34](https://github.com/PCIEARIA/A6400-Extra-Menu/issues/34) 與 [PR #35](https://github.com/PCIEARIA/A6400-Extra-Menu/pull/35) 精準定位並修復關閉快門聲音後關機可能無法還原原廠 ISP 色彩的邊界情境，大幅加固關機原廠 ISP 還原與 `SafeReset` 安全保護。
+
+特別感謝社群貢獻者 **[wenxixixi-miao (@wenxixixi-miao)](https://github.com/wenxixixi-miao)** 透過 [Issue #16](https://github.com/PCIEARIA/A6400-Extra-Menu/issues/16) 與 [PR #17](https://github.com/PCIEARIA/A6400-Extra-Menu/pull/17) 率先完成 macOS Apple Silicon 免 Windows 實機部署（A6400 2021 批次）並整理診斷判據，同時提出交流群建言（[Issue #24](https://github.com/PCIEARIA/A6400-Extra-Menu/issues/24)）。
+
+特別感謝社群除錯回報者 **[lizhijiang (@lizhijiang)](https://github.com/lizhijiang)**（[Issue #32](https://github.com/PCIEARIA/A6400-Extra-Menu/issues/32) / [Issue #33](https://github.com/PCIEARIA/A6400-Extra-Menu/issues/33) 透過細緻程式碼審查定位 `SafeReset` 未檢查 ISP 還原結果與 `DisplayCal` 執行緒停止逾時狀態重設問題）與 **[ibka512 (@ibka512)](https://github.com/ibka512)**（[Issue #36](https://github.com/PCIEARIA/A6400-Extra-Menu/issues/36) 定位 Win-NoWSL 包缺 `tools/build_autoexec_hook.py` 導致非 Windows 全新機身部署中斷）。
 
 特別感謝 **那岸邊浪千疊** 提供 **Sony α7R IV（ILCE-7RM4 / A7R4）** 實機全力配合適配與測試，並慷慨給予專案大額度捐贈支持，直接加速了 A7R4 Tab 7 原生選單與跨機型移植的研發進程。
 
