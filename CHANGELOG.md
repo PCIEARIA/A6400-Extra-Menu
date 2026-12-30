@@ -19,8 +19,11 @@
   - **2019 早期批次捷報**：獲社群實機（感謝 `_aedion`）首度確認零售 2019 A6400 具備 `/dev/nflasha17` 100 MB 分區且可正常掛載與套用 2019 ISP 膠片。
 - **✨ 全球首發：DMM `0x00030700` 真彩色即時取景星芒預覽 ＋ 拍後 4/6/8 角光學星芒（`StarBurst_2019/2021.mod`）**：
   - 唯讀直取 Sony 未壓縮 `640×426 UYVY` 取景流以 12 FPS 預覽燈暈原色星芒，拍後於背景 `-O2` 引擎自動排除大光暈過曝區並合成抗鋸齒光學星芒（`dexp_worker` 閒置自動 `SIGSTOP` 0% CPU）。
-- **🔧 雙重曝光與全套模組升級**：修補 `MPR::StillInfo` 4 處中繼資料終結雙重曝光回放放大軟重啟；內建 6 滑桿即時螢幕校色（`DisplayCal`）、原生對焦包圍（`FocusBracket`）、電影 10-bit 4:2:2、靜音快門解鎖、UI 60fps、螢幕 60fps、5GHz Wi-Fi、拔卡回原廠與 BootGuard 雙次熔斷。
-- **建置資訊**：`package_id = e747f504e3bc30a7`（`r28` 2021 實體機冷開機全項驗收 PASS 基線），`a6400-film-boot-v15.tar = 347,442 B`；雙版 Windows 安裝包（`Win-NoWSL = 24,560,418 B`, `WSL2-OneClick = 43,653,738 B`）已排除讚賞碼並附 15 KB 原廠色彩還原包。
+- **🔧 深度穩定與續航修復（2019 & 2021 雙批次通用）**：
+  - **修復從影像／回看模式進入 MENU 空白 Tab 7（`1/1`）問題**：`core_qemu.c` 保留 `tab == 0` 時的 `core_in_tab7` 旗標、移除 `GlassMenu` 離開 Tab 7 誤觸發 `call_core_ctl(6u)`，並在非 EVF 切換 OSD 位址時自動重掃 `/dev/stream`，徹底消滅空白頁與殘影。
+  - **降低約 85% 背景 ISP 保活耗電與發熱**：`FilmSimLUT.mod` 背景防漂移輪詢最佳化為 `2.5 Hz`（`400 ms`），原廠色彩未套 LUT 時零 `/dev/mem` 系統呼叫。
+  - **雙重曝光與全套模組升級**：修補 `MPR::StillInfo` 4 處中繼資料終結雙重曝光回放放大軟重啟；內建 6 滑桿即時螢幕校色（`DisplayCal`）、原生對焦包圍（`FocusBracket`）、電影 10-bit 4:2:2、靜音快門解鎖、UI 60fps、螢幕 60fps、5GHz Wi-Fi、拔卡回原廠與 BootGuard 雙次熔斷。
+- **建置資訊**：`package_id = 87cbc6b3f65f6da9`（純淨正式版，含上述全套 Bug 修復、不含實驗性 AI 模組），`a6400-film-boot-v15.tar = 349,970 B`（39 檔，`GlassMenu` `0` 重定位，`FilmSimLUT` `0` `libObj.so` 依賴）；雙版 Windows GitHub 安裝包（`--no-qr` 已排除讚賞碼：`Win-NoWSL = 24,521,872 B`, `WSL2-OneClick = 43,615,178 B`）並附 15 KB 原廠色彩還原包。
 
 ---
 

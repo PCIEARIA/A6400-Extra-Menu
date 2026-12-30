@@ -39,12 +39,12 @@
 </div>
 
 > [!IMPORTANT]
-> **🚀 Latest Official Release [`V6.0-HANYLM (Tab7-2.0-Hany-core-v2)`](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v6.0.0-hanylm) (`package_id: e747f504e3bc30a7`) — Brand-New 3×2 Glass Touch Console · 100 MB NF17 Vault · Live Color StarBurst · 26-Key LUT Search!**
+> **🚀 Latest Official Release [`V6.0-HANYLM (Tab7-2.0-Hany-core-v2)`](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v6.0.0-hanylm) (`package_id: 87cbc6b3f65f6da9`) — Brand-New 3×2 Glass Touch Console · 100 MB NF17 Vault · Live Color StarBurst · 26-Key LUT Search!**
 > - **🖥️ All-New Tab 7 2.0 3×2 Touch Console + Instant Trilingual Auto-Switch (EN / ZH-TW / ZH-CN)**: Backed by a **614 KB cached off-screen Shadow Buffer + 32-bit 8-Word burst blit (`1.1–1.8 ms`, 0 flicker)** with full touch + D-pad/dial support and instant language sync without reboot.
 > - **💾 100 MB Independent `nflasha17` In-Camera Storage Vault (mounted `ro`, ZERO bloat on `nflasha10`)**: Stress-tested on real A6400 hardware with **100+ hardware ISP LUTs + 19 independent Priority-2 custom shutter sound slots** + **mountless read-only exFAT/FAT32 SD card import (`freekb.elf --stage-sd`)**. **2019 early batch verified on real hardware (credit: `_aedion`)** that `/dev/nflasha17` exists and works with 2019 ISP LUTs!
 > - **🎨 Pure Right-Side Translucent LUT Drawer + 0ms Lossless Stock HUD Restore + 26-Key QWERTY Search Keyboard**: Swipe horizontally on Live View to summon (**100% blocked in Playback & Zoom**), live ISP preview on scroll, intensity slider, pixel-exact `0`-diff HUD restore, and instant A–Z LUT search!
 > - **✨ World-First True-Color Live-View StarBurst Preview + Post-Capture Optical 4/6/8-Point StarBurst**: Reads Sony's uncompressed DMM `0x00030700` `640×426 UYVY` live stream at 12 FPS for color-matched point-light star previews, plus high-res anti-aliased post-capture optical starbursts (2019+2021 universal).
-> - **🔭 Includes Full Flagship Suite**: **Native Focus Bracketing**, **Native Double Exposure + 40% Ghost (`SIGSTOP` 0% idle power + zoom-crash fix)**, **6-Slider Live DisplayCal**, **Cine 10-bit 4:2:2**, **Silent Shutter Unlock**, **UI 60fps**, **Rear LCD 60fps**, and **5GHz Wi-Fi**.
+> - **🔭 Includes Full Flagship Suite & Stability/Battery Fixes**: **Native Focus Bracketing**, **Native Double Exposure + 40% Ghost (`SIGSTOP` 0% idle power + zoom-crash fix)**, **6-Slider Live DisplayCal**, **Cine 10-bit 4:2:2**, **Silent Shutter Unlock**, **UI 60fps**, **Rear LCD 60fps**, and **5GHz Wi-Fi**; also fixes **Blank Tab 7 (`1/1`) when entering MENU from Movie/Playback mode** and throttles background ISP keep-alive to `2.5 Hz` (**~85% lower background `/dev/mem` power/TLB overhead**).
 > - **🛡️ Anti-Reseller Notice**: **100% FREE prebuilt packages** — never pay resellers! To deter commercial repackaging, V6.0 UI source code is currently kept private while binaries remain completely free here.
 
 > [!NOTE]
