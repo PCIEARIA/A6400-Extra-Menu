@@ -2,7 +2,7 @@
 
 # A6400 Extra-Menu
 
-### Sony α6400 Native Tab 7 Suite · Hardware Film LUTs · Focus Bracketing · Double Exposure · 5GHz Sync · 100% RAM-Only
+### Sony α6400 Tab 7 2.0 Touch Console (V6.0 HANYLM) · 100 MB NF17 LUT Vault · Live Color StarBurst · Focus Bracketing · Double Exposure · 5GHz Sync
 
 <p>
   <a href="https://github.com/PCIEARIA/A6400-Extra-Menu/releases/latest"><img src="https://img.shields.io/github/v/release/PCIEARIA/A6400-Extra-Menu?label=Latest&color=f97316&style=flat-square" alt="Latest Release" /></a>
@@ -32,30 +32,29 @@
 | Category | Links |
 | :--- | :--- |
 | **Other Versions &amp; Bodies** | [🛡️ V5.4.5 (Legacy Stable)](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.4.5-universal) · [👆 V5.2.7 (Last Menu-Touch)](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.2.7-universal) · [📷 A6100 V5.3.2 Universal (S-Log/PP Unlock)](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.3.2-a6100-universal) |
-| **Tools &amp; Guides** | [🩺 Stock Color Reset](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/download/v5.6.1-guardfix/A6400-Factory-Color-Reset-Patch-NoWSL-WSL2.zip) · [🎨 10 Film Showcase](#-built-in-10-film-simulations-family-showcase) · [🎬 Video &amp; Safety Guide](docs/V5.4.2-Video-and-Safety-Guide.en.md) · [🍎 macOS AI Installer](skills/macos-install/SKILL.md) · [📖 Docs &amp; Guide](docs/部署與操作規範.md) |
+| **Tools &amp; Guides** | [🩺 Stock Color Reset](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/download/v6.0.0-hanylm/A6400-Factory-Color-Reset-Patch-NoWSL-WSL2.zip) · [🎨 10 Film Showcase](#-built-in-10-film-simulations-family-showcase) · [🎬 Video &amp; Safety Guide](docs/V5.4.2-Video-and-Safety-Guide.en.md) · [🍎 macOS AI Installer](skills/macos-install/SKILL.md) · [📖 Docs &amp; Guide](docs/部署與操作規範.md) |
 
 </details>
 
 </div>
 
 > [!IMPORTANT]
-> **🛡️ Latest Official Mainline Release [`V5.6.1-GuardFix`](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.6.1-guardfix) (`package_id: 9db15f4631e3f21e`) — Hardened `mlv2` Loader + Native In-Camera Focus Bracketing!**
-> - **🛡️ `V5.6.1` Core Stability Hardening (Verified on Physical 2021 ILCE-6400 Cold Boot)**:
->   - Hardened `mlv2_guard` thread freezing (`psm_dig_level_m` `utime == 0` kernel-resident skip with normal userspace freeze on physical silicon, `stop_sig` signal preservation across `PTRACE_ATTACH`/`DETACH`, partial-word `poke()`) + reverse-order `hooks_revert()` in `core.bin`.
-> - **🔭 Includes `V5.6.0` Headline Feature — Native Focus Bracketing (`FocusBracket_2019/2021.mod`, `3.2 KB`)**:
->   1. **Real Lens Motor Stepping + Full-Res RAW / JPEG**: Fires physical shutter via OSAL `InfraInput (0x7A0020)`, synchronizes per-shot completion via `WriteStillComp`, and drives AF E-mount lens focus motor directly via `ObjCamera` — **hardware-verified on 2021 A6400** with real progressive focus plane stepping and automatic `DOFF` reset when done.
->   2. **5 Trilingual Submenu Controls**: `Shoot Mode` (`Landscape 5` / `Macro 40` / `Custom`), `Step Width` (`1 (Fine)` .. `10 (Wide)`), `Shot Count` (`5` .. `100`), `Focus Order` (`0 -> +` / `0 -> - -> +`), and `Interval` (`Shortest` .. `10s`).
->   3. **Recommended Workflow**: Mount an **AF-capable E-mount lens**, switch camera to **`MF` (Manual Focus)** and focus on the closest edge of your subject (prevents AF from pulling focus back each shot), then turn `Focus Bracket` ON in Tab 7!
-> - **✅ Includes All `V5.5.1-Hotfix` Fixes & Features**: WBI Suspend-to-RAM wake LUT fix, right-edge swipe-left `LutSwipe`, native `DoubleExp` + 40% ghost overlay, and all 13 Tab 7 modules.
+> **🚀 Latest Official Release [`V6.0-HANYLM (Tab7-2.0-Hany-core-v2)`](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v6.0.0-hanylm) (`package_id: e747f504e3bc30a7`) — Brand-New 3×2 Glass Touch Console · 100 MB NF17 Vault · Live Color StarBurst · 26-Key LUT Search!**
+> - **🖥️ All-New Tab 7 2.0 3×2 Touch Console + Instant Trilingual Auto-Switch (EN / ZH-TW / ZH-CN)**: Backed by a **614 KB cached off-screen Shadow Buffer + 32-bit 8-Word burst blit (`1.1–1.8 ms`, 0 flicker)** with full touch + D-pad/dial support and instant language sync without reboot.
+> - **💾 100 MB Independent `nflasha17` In-Camera Storage Vault (mounted `ro`, ZERO bloat on `nflasha10`)**: Stress-tested on real A6400 hardware with **100+ hardware ISP LUTs + 19 independent Priority-2 custom shutter sound slots** + **mountless read-only exFAT/FAT32 SD card import (`freekb.elf --stage-sd`)**. **2019 early batch verified on real hardware (credit: `_aedion`)** that `/dev/nflasha17` exists and works with 2019 ISP LUTs!
+> - **🎨 Pure Right-Side Translucent LUT Drawer + 0ms Lossless Stock HUD Restore + 26-Key QWERTY Search Keyboard**: Swipe horizontally on Live View to summon (**100% blocked in Playback & Zoom**), live ISP preview on scroll, intensity slider, pixel-exact `0`-diff HUD restore, and instant A–Z LUT search!
+> - **✨ World-First True-Color Live-View StarBurst Preview + Post-Capture Optical 4/6/8-Point StarBurst**: Reads Sony's uncompressed DMM `0x00030700` `640×426 UYVY` live stream at 12 FPS for color-matched point-light star previews, plus high-res anti-aliased post-capture optical starbursts (2019+2021 universal).
+> - **🔭 Includes Full Flagship Suite**: **Native Focus Bracketing**, **Native Double Exposure + 40% Ghost (`SIGSTOP` 0% idle power + zoom-crash fix)**, **6-Slider Live DisplayCal**, **Cine 10-bit 4:2:2**, **Silent Shutter Unlock**, **UI 60fps**, **Rear LCD 60fps**, and **5GHz Wi-Fi**.
+> - **🛡️ Anti-Reseller Notice**: **100% FREE prebuilt packages** — never pay resellers! To deter commercial repackaging, V6.0 UI source code is currently kept private while binaries remain completely free here.
 
 > [!NOTE]
 > **🧭 Three Official Release Tracks (see [Official Wiki](https://github.com/PCIEARIA/A6400-Extra-Menu/wiki))**
-> 1. **`V x.xx` (Full Mainline Track — current: [`v5.6.1-guardfix`](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.6.1-guardfix))**: Full Tab 7 suite (Live Film LUTs, **Native Focus Bracketing**, Native Double Exposure + Ghost Overlay, Right-Edge `LutSwipe`, 3-Sound / SD WAV Shutter, Cine 10-bit 4:2:2, Silent Shutter Unlock, UI 60fps, DisplayCal, 5GHz Wi-Fi, etc.).
-> 2. **`V Test` (Experimental Track — current: [`v.test-2`](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v.test-2))**: High-risk / cutting-edge Pre-release experiments for advanced testers only.
-> 3. **`V Lite` (Pure LUT Track — current: [`v.lite-1`](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v.lite-1) ⭐ NEW)**: **Contains ONLY Film Simulation LUT features** (`FilmSimLUT` + `SD_LUT_Pack` + right-edge `LutSwipe` + `SafeReset`). Over 55% smaller (`91 KB` boot bundle), zero audio/video/double-exposure/focus-bracketing/overclock hooks — **future updates on this track will exclusively focus on LUT film simulation**!
+> 1. **`V x.xx` (Full Mainline Track — current: [`v6.0.0-hanylm`](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v6.0.0-hanylm))**: Full Tab 7 2.0 Glass Touch Console + 100 MB `NF17` Vault + Live StarBurst + FocusBracket + DoubleExp + 26-Key Search LUT Drawer + 19-Slot Shutter Sounds (for classic Sony text-list Tab 7, see [`v5.6.1-guardfix`](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.6.1-guardfix)).
+> 2. **`V Test` (Experimental Track — current: [`v.test-2`](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v.test-2))**: Cutting-edge Pre-release experiments (such as pure-integer on-camera Bird+Eye AI).
+> 3. **`V Lite` (Pure LUT Track — current: [`v.lite-1`](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v.lite-1))**: **Film Simulation LUTs ONLY** (`91 KB`), zero extra modules!
 
 > [!WARNING]
-> **⚠️ 2019 Early Batch (FW 2.00) Hardware-Untested Notice**: `FocusBracket_2019.mod`, `DoubleExp_2019.mod`, and `LutSwipe_2019.mod` offsets and prologues have been statically verified byte-for-byte against retail 2019 `libmpr.so` / `libObj.so`, but **have NOT yet been tested on a physical 2019 body**. BootGuard auto-rollback + SD-pull stock boot protect all units, and 2019 test feedback via GitHub Issues is welcome! Double Exposure outputs a crisp `1616×1080` in-camera JPEG (JPEG / RAW+JPEG only; playback zoom disabled due to stock 6000×4000 EXIF tags).
+> **⚠️ 2019 Early Batch Hardware Status**: Community real-hardware testing has confirmed `/dev/nflasha17` exists and works on 2019 ILCE-6400 alongside the V6.0 console and 2019 ISP LUTs. This release integrates mountless exFAT/FAT32 SD card import (`freekb.elf --stage-sd`); BootGuard 2-strike fuse, SD Pull-to-Stop, and `--rollback` protect all units.
 
 > [!TIP]
 > **🍎 macOS Users (No Windows / No WSL2)**: Hand [`skills/macos-install/SKILL.md`](skills/macos-install/SKILL.md) directly to your AI coding agent (Claude Code, Antigravity, Cursor, Codex, Hermes, etc.) to auto-fetch the latest release, install `libusb`, unmount Sony volumes, flash your camera, and verify `--diag` (macOS hardware path credited to `@wenxixixi-miao`).
@@ -66,12 +65,18 @@
 
 ---
 
-| Native Transparent Live-View Hardware LUT (`Portra 400 · 100%`) | Native Sony MENU Tab 7 "Mods" (`SD LUT Pack / 10 Films`) |
+## 🖼️ V6.0-HANYLM (Tab7-2.0) New UI Gallery
+
+| Tab 7 2.0 3×2 Touch Console (English · `NF17 99M`) | Right-Side Translucent LUT Drawer (100+ LUTs · 0ms HUD Restore) |
 | :---: | :---: |
-| <img src="docs/images/a6400-v523-live-lut.jpg" alt="Sony A6400 V5.2.6 native transparent ViewCreativeStyle live hardware ISP LUT (Portra 400)" width="440"> | <img src="docs/images/a6400-v523-tab7-menu.jpg" alt="Sony A6400 V5.2.6 native MENU Tab 7 Mods and SD LUT Pack manager" width="440"> |
+| <img src="docs/images/a6400-v6-console-en.png" alt="Sony A6400 V6.0 HANYLM Tab 7 2.0 3x2 Touch Console (English)" width="440"> | <img src="docs/images/a6400-v6-lut-drawer.png" alt="Sony A6400 V6.0 Right-Side Translucent LUT Drawer (100 LUTs + Strength Slider)" width="440"> |
+
+| Built-in 26-Key QWERTY LUT Search Keyboard | 6-Slider Real-Time LCD DisplayCal (Apple P3 / Warm Cinema) |
+| :---: | :---: |
+| <img src="docs/images/a6400-v6-lut-search-kb.png" alt="Sony A6400 V6.0 26-Key QWERTY LUT Search Keyboard" width="440"> | <img src="docs/images/a6400-v6-displaycal-6slider.png" alt="Sony A6400 V6.0 6-Slider Live DisplayCal UI" width="440"> |
 
 <p align="center">
-  <em>Sony ILCE-6400 <b>V5.6.0-FocusBracket (13-Module Tab 7 Edition)</b>: adds <b>Native In-Camera Focus Bracketing (OSAL hardware shutter + direct ObjCamera lens motor stepping, full-res RAW/JPEG)</b>, plus <b>WBI Wake Fix &amp; Right-Edge <code>LutSwipe</code></b>, <b>Canon-grade Native Double Exposure (40% Translucent Ghost Overlay, 0-flicker AF-C)</b>, <b>Silent Shutter Unlock</b>, <b>5-Slot SD <code>/SOUNDS/</code> <code>.wav</code> Custom Shutter Sounds</b>, <b>Cine 10-bit 4:2:2</b>, <b>No-SD Stock Boot &amp; <code>A6400_OFF</code> Killswitch</b>, <b>UI 60fps</b>, <b>VPH Rear LCD Color Cal</b>, and <b>18-Slot SD LUTs</b>.</em>
+  <em>Sony ILCE-6400 <b>V6.0-HANYLM (Tab7-2.0-Hany-core-v2)</b>: all-new <b>3×2 Glass Touch Console (EN/ZH-TW/ZH-CN instant auto-switch)</b>, <b>100 MB independent <code>NF17</code> vault (100+ LUTs + 19 shutter sound slots + mountless SD import)</b>, <b>Translucent LUT Drawer + 26-Key Search Keyboard (0ms HUD restore, playback-zoom safe)</b>, and <b>World-First DMM <code>640×426 UYVY</code> Live Color StarBurst Preview + Post-Capture Optical StarBurst</b>.</em>
 </p>
 
 ---
@@ -132,8 +137,9 @@
 
 | Package | Platform | Download |
 | :--- | :--- | :--- |
-| **V5.6.1-GuardFix (Win No-WSL, Latest)** | Windows 10 / 11 (No WSL needed) | Hardened `mlv2` + FocusBracket + WBI Fix + LutSwipe + DoubleExp (2021 verified, ⚠️2019 untested) 👉 **[Download Win-NoWSL](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/download/v5.6.1-guardfix/A6400-Tab7-LUT-3Sound-Win-NoWSL-V5.6.1-GuardFix.zip)** |
-| **V5.6.1-GuardFix (WSL2 One-Click, Latest)** | Windows 10 / 11 (Recommended on Win11) | Zero Windows driver swaps, auto-restores Mass Storage (2021 verified, ⚠️2019 untested) 👉 **[Download WSL2](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/download/v5.6.1-guardfix/A6400-Tab7-LUT-3Sound-WSL2-OneClick-V5.6.1-GuardFix.zip)** |
+| **V6.0-HANYLM (Win No-WSL, Latest)** | Windows 10 / 11 (No WSL needed) | New 3×2 Glass Console + 100 MB `NF17` Vault + 26-Key Search + Live StarBurst + Mountless SD Import (2021 verified, 2019 `NF17` verified) 👉 **[Download Win-NoWSL](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/download/v6.0.0-hanylm/A6400-Tab7-LUT-3Sound-Win-NoWSL-V6.0-Final.zip)** |
+| **V6.0-HANYLM (WSL2 One-Click, Latest)** | Windows 10 / 11 (Recommended on Win11) | Zero Windows driver swaps, auto-restores Mass Storage (2021 verified, 2019 `NF17` verified) 👉 **[Download WSL2](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/download/v6.0.0-hanylm/A6400-Tab7-LUT-3Sound-WSL2-OneClick-V6.0-Final.zip)** |
+| **V5.6.1-GuardFix (Classic V5 Text List)** | ILCE-6400 2019 & 2021 | Classic Sony native text-list Tab 7 with FocusBracket, DoubleExp, LutSwipe & hardened `mlv2` 👉 **[V5.6.1-GuardFix Release](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.6.1-guardfix)** |
 | **V5.4.5-Universal (Dual-Batch Legacy Stable)** | ILCE-6400 2019 & 2021 Universal | Proven 2019 & 2021 stable baseline (recommended conservative choice for 2019) 👉 **[V5.4.5-Universal Release](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.4.5-universal)** |
 | **A6100 V5.3.2 Universal (2019 + 2021)** | **ILCE-6100 FW 1.00 (2019 & 2021 revs)** | S-Log / PP Unlock + Tab 7 mods + auto-detect dual-batch + SD Pull-to-Stop (**NOT for A6400**) 👉 **[A6100 Universal Release](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/tag/v5.3.2-a6100-universal)** |
 | **Factory Color Reset Patch (15 KB)** | Win No-WSL & WSL2 Universal | Clears DRAM ISP `RefAdr0` / `CC_TUNING` & self-deletes all mod residues 👉 **[Download Reset Patch](https://github.com/PCIEARIA/A6400-Extra-Menu/releases/download/v5.6.1-guardfix/A6400-Factory-Color-Reset-Patch-NoWSL-WSL2.zip)** |
