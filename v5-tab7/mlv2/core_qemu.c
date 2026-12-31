@@ -232,22 +232,22 @@ static int get_ui_lang(const Ctx *c) {
 static const char *tr_text(const char *s, int lang) {
     if (!s || !s[0] || lang == LANG_ZH_TW) return s;
     /* Top-level mod titles */
-    if (!ml_strcmp(s, "膠片模擬 LUT"))   return lang == LANG_ZH_CN ? "胶片模拟 LUT" : "Film Sim LUT";
-    if (!ml_strcmp(s, "載入 SD LUT 包")) return lang == LANG_ZH_CN ? "载入 SD LUT 包" : "SD LUT Pack";
-    if (!ml_strcmp(s, "快門聲音"))       return lang == LANG_ZH_CN ? "快门声音" : "Shutter Sound";
+    if (!ml_strcmp(s, "膠片模擬 LUT"))   return lang == LANG_ZH_CN ? "胶片模拟" : "Film Sim LUT";
+    if (!ml_strcmp(s, "載入 SD LUT 包")) return lang == LANG_ZH_CN ? "存储卡滤镜" : "SD LUT Pack";
+    if (!ml_strcmp(s, "快門聲音"))       return lang == LANG_ZH_CN ? "快门声" : "Shutter Sound";
     if (!ml_strcmp(s, "音效來源"))       return lang == LANG_ZH_CN ? "音效来源" : "Sound Source";
     if (!ml_strcmp(s, "選擇音效"))       return lang == LANG_ZH_CN ? "选择音效" : "Select Sound";
     if (!ml_strcmp(s, "內建"))           return lang == LANG_ZH_CN ? "内置" : "Built-in";
     if (!ml_strcmp(s, "SD 卡"))          return lang == LANG_ZH_CN ? "SD 卡" : "SD Card";
-    if (!ml_strcmp(s, "分頁圖示外觀"))   return lang == LANG_ZH_CN ? "分页图标外观" : "Mods Tab Icon";
-    if (!ml_strcmp(s, "選單全觸控"))     return lang == LANG_ZH_CN ? "菜单全触控" : "Menu Touch";
-    if (!ml_strcmp(s, "螢幕 60fps"))     return lang == LANG_ZH_CN ? "屏幕 60fps" : "Rear LCD 60fps";
-    if (!ml_strcmp(s, "UI 60fps 加速"))  return lang == LANG_ZH_CN ? "UI 60fps 加速" : "UI 60fps Boost";
-    if (!ml_strcmp(s, "螢幕校色"))       return lang == LANG_ZH_CN ? "屏幕校色" : "LCD Color Cal";
+    if (!ml_strcmp(s, "分頁圖示外觀"))   return lang == LANG_ZH_CN ? "标签图标" : "Mods Tab Icon";
+    if (!ml_strcmp(s, "選單全觸控"))     return lang == LANG_ZH_CN ? "触控菜单" : "Menu Touch";
+    if (!ml_strcmp(s, "螢幕 60fps"))     return lang == LANG_ZH_CN ? "屏幕 60 帧" : "Rear LCD 60fps";
+    if (!ml_strcmp(s, "UI 60fps 加速"))  return lang == LANG_ZH_CN ? "菜单 60 帧" : "UI 60fps Boost";
+    if (!ml_strcmp(s, "螢幕校色"))       return lang == LANG_ZH_CN ? "屏幕色彩" : "LCD Color Cal";
     if (!ml_strcmp(s, "電影 10b 4:2:2")) return lang == LANG_ZH_CN ? "电影 10b 4:2:2" : "Cinema 10b 4:2:2";
     if (!ml_strcmp(s, "安全復位還原"))   return lang == LANG_ZH_CN ? "安全复位还原" : "Safe Reset";
     /* Cine422 submenu labels & options */
-    if (!ml_strcmp(s, "錄影模式"))       return lang == LANG_ZH_CN ? "录影模式" : "Video Mode";
+    if (!ml_strcmp(s, "錄影模式"))       return lang == LANG_ZH_CN ? "视频模式" : "Video Mode";
     if (!ml_strcmp(s, "6K超採1080 10b")) return lang == LANG_ZH_CN ? "6K超采1080 10b" : "6K->1080 10b";
     if (!ml_strcmp(s, "4K高碼率 4:2:0")) return lang == LANG_ZH_CN ? "4K高码率 4:2:0" : "4K HighBit 420";
     if (!ml_strcmp(s, "4K 碼率"))        return lang == LANG_ZH_CN ? "4K 码率" : "4K Bitrate";
@@ -256,9 +256,9 @@ static const char *tr_text(const char *s, int lang) {
     if (!ml_strcmp(s, "短GOP無B幀"))     return lang == LANG_ZH_CN ? "短GOP无B帧" : "Short No-B";
     if (!ml_strcmp(s, "短 GOP"))         return lang == LANG_ZH_CN ? "短 GOP" : "Short GOP";
     if (!ml_strcmp(s, "原廠 GOP"))       return lang == LANG_ZH_CN ? "原厂 GOP" : "Stock GOP";
-    if (!ml_strcmp(s, "錄影銳化"))       return lang == LANG_ZH_CN ? "录影锐化" : "Debayer DCV";
+    if (!ml_strcmp(s, "錄影銳化"))       return lang == LANG_ZH_CN ? "视频锐化" : "Debayer DCV";
     if (!ml_strcmp(s, "柔和 50%"))       return lang == LANG_ZH_CN ? "柔和 50%" : "Soft 50%";
-    if (!ml_strcmp(s, "錄影降噪"))       return lang == LANG_ZH_CN ? "录影降噪" : "Movie NR";
+    if (!ml_strcmp(s, "錄影降噪"))       return lang == LANG_ZH_CN ? "视频降噪" : "Movie NR";
     if (!ml_strcmp(s, "關閉降噪"))       return lang == LANG_ZH_CN ? "关闭降噪" : "NR Off";
     /* SafeReset popup options */
     if (!ml_strcmp(s, "確認還原"))       return lang == LANG_ZH_CN ? "确认还原" : "Reset Now";
@@ -282,22 +282,22 @@ static const char *tr_text(const char *s, int lang) {
     if (!ml_strcmp(s, "日文 Charo"))     return lang == LANG_ZH_CN ? "日文 Charo" : "Charo JP";
     if (!ml_strcmp(s, "冰冰冰 Bling"))   return lang == LANG_ZH_CN ? "冰冰冰 Bling" : "Bling";
     if (!ml_strcmp(s, "iPhone 快門"))    return lang == LANG_ZH_CN ? "iPhone 快门" : "iPhone";
-    if (!ml_strcmp(s, "靜音關閉"))       return lang == LANG_ZH_CN ? "静音关闭" : "Silent";
-    if (!ml_strcmp(s, "原廠預設"))       return lang == LANG_ZH_CN ? "原厂默认" : "Sony Stock";
+    if (!ml_strcmp(s, "靜音關閉"))       return lang == LANG_ZH_CN ? "静音" : "Silent";
+    if (!ml_strcmp(s, "原廠預設"))       return lang == LANG_ZH_CN ? "相机默认" : "Sony Stock";
     /* SD_LUT_Pack submenu labels & options */
-    if (!ml_strcmp(s, "SD LUT 包"))      return lang == LANG_ZH_CN ? "SD LUT 包" : "LUT Pack";
+    if (!ml_strcmp(s, "SD LUT 包"))      return lang == LANG_ZH_CN ? "滤镜组" : "LUT Pack";
     if (!ml_strcmp(s, "對比度"))         return lang == LANG_ZH_CN ? "对比度" : "Contrast";
     if (!ml_strcmp(s, "飽和度"))         return lang == LANG_ZH_CN ? "饱和度" : "Saturation";
-    if (!ml_strcmp(s, "套用強度"))       return lang == LANG_ZH_CN ? "套用强度" : "Strength";
-    if (!ml_strcmp(s, "LUT 快捷鍵"))     return lang == LANG_ZH_CN ? "LUT 快捷键" : "LUT Hotkey";
-    if (!ml_strcmp(s, "全10款膠片"))     return lang == LANG_ZH_CN ? "全10款胶片" : "All 10 Films";
+    if (!ml_strcmp(s, "套用強度"))       return lang == LANG_ZH_CN ? "滤镜强度" : "Strength";
+    if (!ml_strcmp(s, "LUT 快捷鍵"))     return lang == LANG_ZH_CN ? "滤镜快捷键" : "LUT Hotkey";
+    if (!ml_strcmp(s, "全10款膠片"))     return lang == LANG_ZH_CN ? "全部 10 款" : "All 10 Films";
     if (!ml_strcmp(s, "富士+拍立得"))    return lang == LANG_ZH_CN ? "富士+拍立得" : "Fuji+Polaroid";
     if (!ml_strcmp(s, "柯達+愛克發"))    return lang == LANG_ZH_CN ? "柯达+爱克发" : "Kodak+Agfa";
     if (!ml_strcmp(s, "黑白經典"))       return lang == LANG_ZH_CN ? "黑白经典" : "Mono Classics";
-    if (!ml_strcmp(s, "純SD卡 18格"))    return lang == LANG_ZH_CN ? "纯SD卡 18格" : "SD Only (18)";
+    if (!ml_strcmp(s, "純SD卡 18格"))    return lang == LANG_ZH_CN ? "仅 SD 卡 18 款" : "SD Only (18)";
     if (!ml_strcmp(s, "長按 MENU"))      return lang == LANG_ZH_CN ? "长按 MENU" : "Hold MENU";
     if (!ml_strcmp(s, "長按 C1"))        return lang == LANG_ZH_CN ? "长按 C1" : "Hold C1";
-    if (!ml_strcmp(s, "長按 C2(刪)"))    return lang == LANG_ZH_CN ? "长按 C2(删)" : "Hold C2/Del";
+    if (!ml_strcmp(s, "長按 C2(刪)"))    return lang == LANG_ZH_CN ? "长按 C2" : "Hold C2/Del";
     if (!ml_strcmp(s, "長按 AEL"))       return lang == LANG_ZH_CN ? "长按 AEL" : "Hold AEL";
     if (!ml_strcmp(s, "關閉"))           return lang == LANG_ZH_CN ? "关闭" : "Off";
     if (!ml_strcmp(s, "0 標準"))         return lang == LANG_ZH_CN ? "0 标准" : "0 Std";
@@ -311,17 +311,17 @@ static const char *tr_text(const char *s, int lang) {
     if (!ml_strcmp(s, "50% 輕微"))       return lang == LANG_ZH_CN ? "50% 轻微" : "50% Light";
     /* DoubleExp submenu labels & options */
     if (!ml_strcmp(s, "雙重曝光"))       return lang == LANG_ZH_CN ? "双重曝光" : "Double Exp";
-    if (!ml_strcmp(s, "右滑喚出 LUT"))   return lang == LANG_ZH_CN ? "右滑唤出 LUT" : "Swipe LUT";
+    if (!ml_strcmp(s, "右滑喚出 LUT"))   return lang == LANG_ZH_CN ? "右滑选滤镜" : "Swipe LUT";
     if (!ml_strcmp(s, "混合模式"))       return lang == LANG_ZH_CN ? "混合模式" : "Blend Mode";
-    if (!ml_strcmp(s, "拍完行為"))       return lang == LANG_ZH_CN ? "拍完行为" : "After Shot";
+    if (!ml_strcmp(s, "拍完行為"))       return lang == LANG_ZH_CN ? "拍摄后" : "After Shot";
     if (!ml_strcmp(s, "濾色"))           return lang == LANG_ZH_CN ? "滤色" : "Screen";
     if (!ml_strcmp(s, "明亮"))           return lang == LANG_ZH_CN ? "明亮" : "Lighten";
     if (!ml_strcmp(s, "平均"))           return lang == LANG_ZH_CN ? "平均" : "Average";
     if (!ml_strcmp(s, "加法"))           return lang == LANG_ZH_CN ? "加法" : "Add";
     if (!ml_strcmp(s, "黑暗"))           return lang == LANG_ZH_CN ? "黑暗" : "Darken";
-    if (!ml_strcmp(s, "單次拍完停"))     return lang == LANG_ZH_CN ? "单次拍完停" : "Single Shot";
-    if (!ml_strcmp(s, "連續兩張組"))     return lang == LANG_ZH_CN ? "连续两张组" : "Continuous";
-    if (!ml_strcmp(s, "取景疊層"))       return lang == LANG_ZH_CN ? "取景叠层" : "Ghost Overlay";
+    if (!ml_strcmp(s, "單次拍完停"))     return lang == LANG_ZH_CN ? "拍完即停" : "Single Shot";
+    if (!ml_strcmp(s, "連續兩張組"))     return lang == LANG_ZH_CN ? "连续拍摄" : "Continuous";
+    if (!ml_strcmp(s, "取景疊層"))       return lang == LANG_ZH_CN ? "叠加预览" : "Ghost Overlay";
     if (!ml_strcmp(s, "半透明40%"))      return lang == LANG_ZH_CN ? "半透明40%" : "40% Ghost";
     /* FocusBracket submenu labels & options */
     if (!ml_strcmp(s, "對焦包圍"))       return lang == LANG_ZH_CN ? "对焦包围" : "Focus Bracket";
@@ -329,16 +329,32 @@ static const char *tr_text(const char *s, int lang) {
     if (!ml_strcmp(s, "風光 5 張"))      return lang == LANG_ZH_CN ? "风光 5 张" : "Landscape (5)";
     if (!ml_strcmp(s, "微距 40 張"))     return lang == LANG_ZH_CN ? "微距 40 张" : "Macro (40)";
     if (!ml_strcmp(s, "自訂參數"))       return lang == LANG_ZH_CN ? "自定义参数" : "Custom";
-    if (!ml_strcmp(s, "步進寬度"))       return lang == LANG_ZH_CN ? "步进宽度" : "Step Width";
-    if (!ml_strcmp(s, "1 (最細)"))       return lang == LANG_ZH_CN ? "1 (最细)" : "1 (Narrow)";
-    if (!ml_strcmp(s, "4 (預設)"))       return lang == LANG_ZH_CN ? "4 (默认)" : "4 (Default)";
-    if (!ml_strcmp(s, "10 (最寬)"))      return lang == LANG_ZH_CN ? "10 (最宽)" : "10 (Wide)";
+    if (!ml_strcmp(s, "步進寬度"))       return lang == LANG_ZH_CN ? "步长" : "Step Width";
+    if (!ml_strcmp(s, "1 (最細)"))       return lang == LANG_ZH_CN ? "1 最小" : "1 (Narrow)";
+    if (!ml_strcmp(s, "4 (預設)"))       return lang == LANG_ZH_CN ? "4 默认" : "4 (Default)";
+    if (!ml_strcmp(s, "10 (最寬)"))      return lang == LANG_ZH_CN ? "10 最大" : "10 (Wide)";
     if (!ml_strcmp(s, "拍攝張數"))       return lang == LANG_ZH_CN ? "拍摄张数" : "Shots";
     if (!ml_strcmp(s, "對焦順序"))       return lang == LANG_ZH_CN ? "对焦顺序" : "Order";
     if (!ml_strcmp(s, "拍攝間隔"))       return lang == LANG_ZH_CN ? "拍摄间隔" : "Interval";
     if (!ml_strcmp(s, "最短間隔"))       return lang == LANG_ZH_CN ? "最短间隔" : "Shortest";
+    /* Display names only. Keep the original strings and IDs as lookup keys. */
+    if (lang == LANG_ZH_CN) {
+        if (!ml_strcmp(s, "Portra 400")) return "柯达人像400";
+        if (!ml_strcmp(s, "CineStill 800T")) return "夜景800T";
+        if (!ml_strcmp(s, "Fuji Provia")) return "富士Provia";
+        if (!ml_strcmp(s, "Kodak Gold")) return "柯达金";
+        if (!ml_strcmp(s, "Tri-X 400")) return "柯达Tri-X";
+        if (!ml_strcmp(s, "Classic Chrome")) return "经典正片";
+        if (!ml_strcmp(s, "Agfa Ultra 100")) return "爱克发100";
+        if (!ml_strcmp(s, "Polaroid 669")) return "宝丽来669";
+        if (!ml_strcmp(s, "Fuji Acros")) return "富士Acros";
+        if (!ml_strcmp(s, "Polaroid PX680+")) return "宝丽来PX680+";
+        if (!ml_strcmp(s, "靜音快門解鎖")) return "静音快门解锁";
+        if (!ml_strcmp(s, "SD 音效 4")) return "卡内音效 4";
+        if (!ml_strcmp(s, "SD 音效 5")) return "卡内音效 5";
+    }
     /* FilmSimLUT badge fallback */
-    if (!ml_strcmp(s, "原廠關閉"))       return lang == LANG_ZH_CN ? "原厂关闭" : "Stock OFF";
+    if (!ml_strcmp(s, "原廠關閉"))       return lang == LANG_ZH_CN ? "原色" : "Stock OFF";
     return s;
 }
 
@@ -1174,9 +1190,9 @@ static void refresh_rows(Ctx *c, uint32_t menu, int clear_unused) {
     set_text_t set_text = (set_text_t)VIEW(MLV2_SET_TEXT);
     int lang = get_ui_lang(c);
     const char *s_back = lang == LANG_EN ? "< Back" : "< 返回";
-    const char *s_stat = lang == LANG_ZH_TW ? "模組狀態" : (lang == LANG_ZH_CN ? "模块状态" : "Mod Status");
-    const char *s_mods = lang == LANG_ZH_TW ? "擴充模組" : (lang == LANG_ZH_CN ? "扩展模块" : "Mods");
-    const char *s_none = lang == LANG_ZH_TW ? "未找到模組" : (lang == LANG_ZH_CN ? "未找到模块" : "No Mods Found");
+    const char *s_stat = lang == LANG_ZH_TW ? "模組狀態" : (lang == LANG_ZH_CN ? "插件状态" : "Mod Status");
+    const char *s_mods = lang == LANG_ZH_TW ? "擴充模組" : (lang == LANG_ZH_CN ? "扩展功能" : "Mods");
+    const char *s_none = lang == LANG_ZH_TW ? "未找到模組" : (lang == LANG_ZH_CN ? "未发现插件" : "No Mods Found");
     uint32_t page = *(volatile uint32_t *)(menu + 0x1f4u);
     if (!page) page = 1;
     uint32_t base = (page - 1u) * 6u;

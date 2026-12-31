@@ -1543,14 +1543,22 @@ static const char BADGES_ZH[LIVE_N_PRESETS][16] = {
     "Polaroid PX680+",
 };
 
+#include "sony_film_ui.h"
+
 static const char *preset_display_name(volatile struct live_state *s, uint32_t idx, int lang) {
+    if (lang == LANG_ZH_CN && idx < sizeof(sf_cn_names) / sizeof(sf_cn_names[0]))
+        return sf_cn_names[idx];
     if (idx == 0u) {
-        return lang == LANG_ZH_TW ? "原廠關閉" : (lang == LANG_ZH_CN ? "原厂关闭" : "Stock OFF");
+        return lang == LANG_ZH_TW ? "原廠關閉" : "Stock OFF";
     }
     if (idx < LIVE_N_PRESETS) return BADGES_ZH[idx];
     uint32_t ci = idx - LIVE_N_PRESETS;
-    if (ci < s->custom_cnt) return (const char *)(uintptr_t)s->custom[ci].name;
-    return BADGES_ZH[0];
+    if (ci < MAX_CUSTOM_LUTS && ci < s->custom_cnt) {
+        if (sf_readable_name(s->custom[ci].name, sizeof(s->custom[ci].name)))
+            return (const char *)(uintptr_t)s->custom[ci].name;
+        return lang == LANG_ZH_CN ? "卡内滤镜" : (lang == LANG_ZH_TW ? "卡內濾鏡" : "SD LUT");
+    }
+    return lang == LANG_ZH_CN ? sf_cn_names[0] : (lang == LANG_ZH_TW ? BADGES_ZH[0] : "Stock OFF");
 }
 
 static void update_status(volatile struct live_state *s, uint32_t idx) {
@@ -1935,18 +1943,18 @@ static void get_slot_widgets(void *view, void *slots[7]) {
 }
 
 /* IEEE-754 float bit patterns (avoid any soft-float runtime libcalls) */
-/* Uniform 73px pitch across x=116..630 with matched visual widths for Set A (0,2,4) & Set B (1,3,5) */
+/* Six 69 px controls at 74 px pitch. Reserve a separate field for strength. */
 static const uint32_t SLOT_POS_X[7] = {
     0x42e80000u, /* 116.0f - Slot 1 (BOX0, Set A) */
     0x433e0000u, /* 190.0f - Slot 2 (BOX3, Set B) */
-    0x43830000u, /* 262.0f - Slot 3 (BOX1, Set A) */
-    0x43a80000u, /* 336.0f - Slot 4 (BOX4, Set B) */
-    0x43cc0000u, /* 408.0f - Slot 5 (BOX2, Set A) */
-    0x43f10000u, /* 482.0f - Slot 6 (BOX5, Set B) */
-    0x440b8000u, /* 558.0f - Slot 7 (LBL2, 100%)  */
+    0x43840000u, /* 264.0f - Slot 3 (BOX1, Set A) */
+    0x43a90000u, /* 338.0f - Slot 4 (BOX4, Set B) */
+    0x43ce0000u, /* 412.0f - Slot 5 (BOX2, Set A) */
+    0x43f30000u, /* 486.0f - Slot 6 (BOX5, Set B) */
+    0x440c8000u, /* 562.0f - Slot 7 (LBL2, 100%)  */
 };
-#define SCALE_SETA_X 0x3f000000u /* 0.50f (150px -> 75px) */
-#define SCALE_SETB_X 0x3f1eb852u /* 0.62f (115px -> 71px) */
+#define SCALE_SETA_X 0x3eeb851fu /* 0.46f (150px -> 69px) */
+#define SCALE_SETB_X 0x3f19999au /* 0.60f (115px -> 69px) */
 #define SCALE_BOX_Y  0x3f6147aeu /* 0.88f */
 #define SCALE_LBL_X  0x3f333333u /* 0.70f */
 #define SCALE_LBL_Y  0x3f51eb85u /* 0.82f */
@@ -2003,6 +2011,10 @@ static void restore_7slot_layout(void *view, volatile struct live_state *s) {
         set_label_utf8(hdr, lang == LANG_ZH_TW ? "風格設定" : (lang == LANG_ZH_CN ? "创意风格" : "Creative Style"));
     }
 
+    /* The caption now stays visible while browsing as well as while editing. */
+    void *caption = get_label(view, WID_PARAM_LBL);
+    if (caption) ((set_disp_fn)PLT_SET_DISP_STATE)(caption, 0);
+
     if (!s->geom_saved) return;
     void *slots[7];
     get_slot_widgets(view, slots);
@@ -2033,13 +2045,19 @@ static const char *param_label_text(int adj, int lang) {
 
 static void refresh_lut_ui(void *view, volatile struct live_state *s, int update_dim) {
     int lang = get_ui_lang(s);
-    uint32_t idx = current_preset_idx(s);
-    const char *disp = preset_display_name(s, idx, lang);
+    uint32_t count = s->pack_len;
+    int has_presets = count > 0u && count <= MAX_BELT_SLOTS;
+    const char *disp = has_presets
+        ? preset_display_name(s, current_preset_idx(s), lang)
+        : (lang == LANG_ZH_CN ? "暂无滤镜" : (lang == LANG_ZH_TW ? "暫無濾鏡" : "No presets"));
+    unsigned slot = s->adj_slot;
+    int adj = (has_presets && slot <= 7u) ? (int)slot : 0;
+    unsigned strength = sf_strength_index(s->strength);
 
-    /* Top white screen header: "自定義 LUT" / "自定义 LUT" / "Custom LUT" */
+    /* Chinese: show the position in the adjustment row, leaving the film name in view. */
     void *hdr = get_label(view, WID_TITLE_LBL);
     if (hdr) {
-        set_label_utf8(hdr, lang == LANG_ZH_TW ? "自定義 LUT" : (lang == LANG_ZH_CN ? "自定义 LUT" : "Custom LUT"));
+        set_label_utf8(hdr, lang == LANG_ZH_TW ? "自定義 LUT" : (lang == LANG_ZH_CN ? sf_cn_title((unsigned)adj) : "Custom LUT"));
         ((set_disp_fn)PLT_SET_DISP_STATE)(hdr, 1);
     }
 
@@ -2063,10 +2081,10 @@ static void refresh_lut_ui(void *view, volatile struct live_state *s, int update
         (int)s->warmth,
         (int)s->tint,
     };
-    int adj = (int)s->adj_slot;
+    for (int i = 0; i < 6; i++) vals[i] = sf_display_step(vals[i]);
 
     /* Sync stock [view+0x15c] so belt-dim helper & event router know whether we're on belt (0) or adj (1) */
-    *(volatile int *)((uint8_t *)view + 0x15cu) = (adj > 0) ? 1 : 0;
+    *(volatile int *)((uint8_t *)view + 0x15cu) = (slot > 0u) ? 1 : 0;
 
     for (int i = 0; i < 6; i++) {
         if (!slots[i]) continue;
@@ -2079,15 +2097,19 @@ static void refresh_lut_ui(void *view, volatile struct live_state *s, int update
     if (slots[6]) {
         static const char STR_TXT[4][8] = { "100%", "75%", "50%", "25%" };
         static const char STR_SEL[4][12] = { "[100%]", "[75%]", "[50%]", "[25%]" };
-        uint8_t st = (s->strength < 4u) ? s->strength : 0u;
-        set_label_utf8(slots[6], (adj == 7) ? STR_SEL[st] : STR_TXT[st]);
+        set_label_utf8(slots[6], (adj == 7) ? STR_SEL[strength] : STR_TXT[strength]);
         ((set_disp_fn)PLT_SET_DISP_STATE)(slots[6], 1);
     }
 
     /* Orange parameter description label directly above the 7-slot bar */
     void *plbl = get_label(view, WID_PARAM_LBL);
     if (plbl) {
-        if (adj >= 1 && adj <= 7) {
+        if (!has_presets) {
+            ((set_disp_fn)PLT_SET_DISP_STATE)(plbl, 0);
+        } else if (lang == LANG_ZH_CN) {
+            set_label_utf8(plbl, sf_cn_caption(adj, vals, strength));
+            ((set_disp_fn)PLT_SET_DISP_STATE)(plbl, 1);
+        } else if (adj >= 1 && adj <= 7) {
             set_label_utf8(plbl, param_label_text(adj, lang));
             ((set_disp_fn)PLT_SET_DISP_STATE)(plbl, 1);
         } else {
