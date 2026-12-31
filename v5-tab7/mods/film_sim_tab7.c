@@ -2084,7 +2084,7 @@ static void refresh_lut_ui(void *view, volatile struct live_state *s, int update
     for (int i = 0; i < 6; i++) vals[i] = sf_display_step(vals[i]);
 
     /* Sync stock [view+0x15c] so belt-dim helper & event router know whether we're on belt (0) or adj (1) */
-    *(volatile int *)((uint8_t *)view + 0x15cu) = (slot > 0u) ? 1 : 0;
+    *(volatile int *)((uint8_t *)view + 0x15cu) = (adj > 0) ? 1 : 0;
 
     for (int i = 0; i < 6; i++) {
         if (!slots[i]) continue;
